@@ -26,7 +26,7 @@
     display: flex; justify-content: center; padding: 32px 20px; -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; }
-  .app { width: 100%; max-width: 980px; }
+  .app { width: 100%; max-width: 940px; }
 
   .crumb { display: flex; align-items: center; gap: 8px; color: var(--muted-fg); font-size: 13px; margin-bottom: 10px; }
   .crumb b { color: var(--foreground); font-weight: 700; }
@@ -50,22 +50,26 @@
   .chip { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 6px 10px; font-size: 12px; }
   .chip b { font-size: 13px; }
 
-  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); margin-top: 16px; overflow: hidden; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  thead tr { background: rgba(233,233,233,.5); }
-  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted-fg); padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 10px 12px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
-  tbody tr:last-child td { border-bottom: none; }
-  tr.editing td { background: var(--secondary); }
-  .rowtitle { font-weight: 700; }
-  .sub { font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
+  /* Per-Hiring-ID detail cards */
+  .seat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); margin-top: 12px; overflow: hidden; }
+  .seat-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; flex-wrap: wrap; }
+  .seat-head:hover { background: rgba(36,110,229,.04); }
+  .seat-head .code { color: var(--primary); font-size: 13px; }
+  .seat-head .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .chev { transition: transform .15s; color: var(--muted-fg); }
+  .seat.open .chev { transform: rotate(180deg); }
+  .seat-body { display: none; padding: 0 16px 16px; }
+  .seat.open .seat-body { display: block; }
 
-  .bar { height: 8px; border-radius: 999px; background: var(--muted); width: 90px; overflow: hidden; }
+  .panel { border: 1px solid rgba(36,110,229,.2); background: #fbfcfe; border-radius: var(--radius); padding: 14px; }
+  .panel .cap { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 8px; }
+  .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .fields label { display: block; font-size: 12px; color: var(--muted-fg); margin-bottom: 2px; }
+  .fields .v { font-weight: 700; }
+
+  .bar { height: 8px; border-radius: 999px; background: var(--muted); width: 100%; max-width: 140px; overflow: hidden; }
   .bar > span { display: block; height: 100%; background: var(--success); border-radius: 999px; }
   .bar > span.w { background: var(--warning); }
-  .slarow { display: flex; align-items: center; gap: 8px; }
-  .pnum { font-size: 12px; color: var(--muted-fg); white-space: nowrap; }
-  .pnum b { color: var(--foreground); }
 
   .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--radius-md); border: none; background: var(--primary); color: var(--primary-fg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .btn:hover { background: var(--primary-hover); }
@@ -73,14 +77,15 @@
   .btn.ghost:hover { background: var(--muted); }
   .btn.sm { height: 28px; font-size: 12.8px; padding: 0 10px; }
 
-  /* Inline edit inputs */
-  .iedit input, .iedit select {
+  /* Inline edit inputs (detail panel) */
+  .edit input, .edit select {
     width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--primary);
     border-radius: var(--radius-md); font: inherit; font-size: 13px; background: #fff; color: var(--foreground);
   }
-  .iedit input:focus, .iedit select:focus { outline: 2px solid rgba(36,110,229,.35); outline-offset: 1px; }
-  .ireason { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
-  .ireason select { height: 30px; width: auto; }
+  .ireason { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+  .ireason .cap { font-size: 12px; font-weight: 700; color: var(--warning-strong); }
+  .ireason select { width: auto; }
+  .dn { display: none; }
 
   .toast { position: fixed; right: 20px; bottom: 20px; background: var(--foreground); color: #fff; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; transform: none; }
@@ -90,7 +95,7 @@
 <div class="app">
   <div class="crumb">
     ATS · Requisitions · <b>Category Management</b>
-    <span class="pill">PROTOTYPE — klik Edit untuk ubah langsung di tabel</span>
+    <span class="pill">PROTOTYPE — SLA tracking per Hiring ID</span>
   </div>
 
   <div class="head">
@@ -108,24 +113,10 @@
     <div class="chip">Longest ongoing SLA <b>10 hari kerja</b></div>
   </div>
 
-  <div class="card">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:22%">Hiring ID</th>
-          <th style="width:26%">Recruiter · HM</th>
-          <th style="width:10%">Priority</th>
-          <th style="width:12%">Status</th>
-          <th style="width:20%">Ongoing SLA</th>
-          <th style="width:10%"></th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
+  <div id="seats"></div>
 
   <div class="pnum" style="margin-top:10px">
-    Klik <b>Edit</b> untuk ubah recruiter / hiring manager / priority langsung di baris. Turun dari P0 akan diminta alasan bisnis.
+    SLA jalan hanya saat Open/Offer + P0 · pause saat P1/P2 (alasan bisnis wajib) · cutoff 17:00 WIB · hari kerja.
   </div>
 </div>
 
@@ -134,121 +125,141 @@
 <script>
   const DATA = {
     1: { hid: "EMP-CAT-2026-001", recruiter: "Rina", hm: "Andi",
-         priority: "p0", status: "open", sla: { now: 10, target: 14, pct: 71, cls: "", badge: ["RUNNING", "b-done"], why: null } },
+         priority: "p0", status: "open", openDate: "1 Dec 2026", target: 14, expected: "19 Dec 2026",
+         now: 10, pct: 71, barCls: "", badge: ["RUNNING", "b-done"], why: null },
     2: { hid: "EMP-CAT-2026-002", recruiter: "Bima", hm: "Sari",
-         priority: "p1", status: "open", sla: { now: 5, target: 14, pct: 36, cls: "w", badge: ["PAUSED", "b-info"], why: "sejak 8 Dec · Business priority shifted" } },
+         priority: "p1", status: "open", openDate: "1 Dec 2026", target: 14, expected: "digeser saat resume",
+         now: 5, pct: 36, barCls: "w", badge: ["PAUSED", "b-info"], why: "sejak 8 Dec · Business priority shifted" },
     3: { hid: "EMP-CAT-2026-003", recruiter: "Rina", hm: "Tono",
-         priority: "p0", status: "cancelled", sla: { now: 4, target: 14, pct: 29, cls: "w", badge: ["PAUSED", "b-info"], why: "Budget freeze" } },
+         priority: "p0", status: "cancelled", openDate: "1 Dec 2026", target: 14, expected: "—",
+         now: 4, pct: 29, barCls: "w", badge: ["PAUSED", "b-info"], why: "Budget freeze" },
   };
-  const STATUS_BADGE = { open: ["OPEN", "b-open"], on_hold: ["ON HOLD", "b-hold"], cancelled: ["CANCELLED", "b-cancel"], offer: ["OFFER", "b-info"] };
+  const STATUS_BADGE = { open: ["OPEN", "b-open"], on_hold: ["ON HOLD", "b-hold"], cancelled: ["CANCELLED", "b-cancel"] };
   const PRIO_BADGE = { p0: ["P0", "b-p0"], p1: ["P1", "b-p1"], p2: ["P2", "b-p2"] };
-  let editingId = null;
+  const editing = {}; // id -> true while inline edit
 
   function toast(m){ const t = document.getElementById('t'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
   const esc = (s) => String(s ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-  function slaCell(d) {
-    return `
-      <div class="slarow"><div class="bar"><span class="${d.sla.cls}" style="width:${d.sla.pct}%"></span></div><span class="pnum"><b>${d.sla.now}</b>/${d.sla.target} hari kerja</span></div>
-      <div style="margin-top:6px"><span class="badge ${d.sla.badge[1]}">${d.sla.badge[0]}</span>${d.sla.why ? ` <span class="sub">${d.sla.why}</span>` : ""}</div>`;
-  }
-
-  function renderRows() {
-    const tb = document.getElementById('rows');
-    tb.innerHTML = "";
+  function renderSeats() {
+    const wrap = document.getElementById('seats');
+    wrap.innerHTML = "";
     for (const [id, d] of Object.entries(DATA)) {
-      const tr = document.createElement('tr');
-      if (+id === editingId) {
-        tr.className = 'editing';
-        tr.innerHTML = `
-          <td><span class="mono" style="color:var(--primary); font-size:12px">${d.hid}</span></td>
-          <td class="iedit">
-            <input id="e-rec-${id}" value="${esc(d.recruiter)}" placeholder="Recruiter" />
-            <div class="sub" style="margin:4px 0">Hiring Manager</div>
-            <input id="e-hm-${id}" value="${esc(d.hm)}" placeholder="Hiring manager" />
-          </td>
-          <td class="iedit">
-            <select id="e-prio-${id}">
-              <option value="p0"${d.priority === "p0" ? " selected" : ""}>P0</option>
-              <option value="p1"${d.priority === "p1" ? " selected" : ""}>P1</option>
-              <option value="p2"${d.priority === "p2" ? " selected" : ""}>P2</option>
-            </select>
-          </td>
-          <td><span class="badge ${STATUS_BADGE[d.status][1]}">${STATUS_BADGE[d.status][0]}</span></td>
-          <td>${slaCell(d)}
-            <div class="ireason dn" id="e-reason-${id}">
-              <select id="e-why-${id}">
-                <option value="">Alasan bisnis…</option>
+      const isEdit = !!editing[id];
+      const sb = STATUS_BADGE[d.status];
+      const pb = PRIO_BADGE[d.priority];
+      const seat = document.createElement('div');
+      seat.className = 'seat';
+      seat.innerHTML = `
+        <div class="seat-head" onclick="toggleSeat(${id})">
+          <span class="code mono">${d.hid}</span>
+          <span class="badge ${pb[1]}">${pb[0]}</span>
+          <span class="badge ${sb[1]}">${sb[0]}</span>
+          <span class="sub">${d.recruiter} · HM: ${d.hm}</span>
+          <span class="right">
+            ${isEdit
+              ? `<button class="btn sm" onclick="event.stopPropagation(); saveSeat(${id})">Save</button>
+                 <button class="btn ghost sm" onclick="event.stopPropagation(); cancelEdit(${id})">✕</button>`
+              : `<button class="btn ghost sm" onclick="event.stopPropagation(); startEdit(${id})">Edit</button>`}
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="seat-body">
+          <div class="panel">
+            <div class="cap">SLA Tracking</div>
+            <div class="fields ${isEdit ? "edit" : ""}">
+              <div><label>Open Date</label>${isEdit ? `<input id="f-open-${id}" value="${esc(d.openDate)}" />` : `<div class="v">${d.openDate}</div>`}</div>
+              <div><label>Target SLA</label><div class="v">${d.target} hari kerja</div></div>
+              <div><label>Expected Close</label><div class="v">${d.expected}</div></div>
+              <div>
+                <label>Ongoing SLA</label>
+                <div class="v">${d.now} hari kerja <span class="badge ${d.badge[1]}">${d.badge[0]}</span></div>
+                <div class="bar" style="margin-top:6px"><span class="${d.barCls}" style="width:${d.pct}%"></span></div>
+              </div>
+            </div>
+            <div class="cap" style="margin-top:14px">Assignment</div>
+            <div class="fields ${isEdit ? "edit" : ""}" style="grid-template-columns:repeat(3,1fr)">
+              <div><label>Recruiter</label>${isEdit ? `<input id="f-rec-${id}" value="${esc(d.recruiter)}" />` : `<div class="v">${d.recruiter}</div>`}</div>
+              <div><label>Hiring Manager(s)</label>${isEdit ? `<input id="f-hm-${id}" value="${esc(d.hm)}" />` : `<div class="v">${d.hm}</div>`}</div>
+              <div><label>Priority</label>${isEdit
+                ? `<select id="f-prio-${id}">
+                     <option value="p0"${d.priority === "p0" ? " selected" : ""}>P0 — SLA jalan</option>
+                     <option value="p1"${d.priority === "p1" ? " selected" : ""}>P1 — SLA pause</option>
+                     <option value="p2"${d.priority === "p2" ? " selected" : ""}>P2 — SLA pause</option>
+                   </select>`
+                : `<span class="badge ${pb[1]}">${pb[0]}</span>`}</div>
+            </div>
+            ${isEdit ? `
+            <div class="ireason dn" id="f-why-${id}">
+              <span class="cap">Alasan bisnis wajib:</span>
+              <select id="f-reason-${id}">
+                <option value="">Pilih alasan…</option>
                 <option>HM minta tunda</option>
                 <option>Budget freeze</option>
                 <option>Reorg / perubahan scope</option>
                 <option>Prioritas bisnis bergeser</option>
                 <option>Others</option>
               </select>
-            </div>
-          </td>
-          <td>
-            <div style="display:flex; gap:6px; justify-content:flex-end">
-              <button class="btn sm" onclick="saveEdit(${id})">Save</button>
-              <button class="btn ghost sm" onclick="cancelEdit()">✕</button>
-            </div>
-          </td>`;
-        tb.appendChild(tr);
-        const sel = document.getElementById('e-prio-' + id);
+            </div>` : (d.why ? `<div class="sub" style="margin-top:10px">Pause: ${d.why}</div>` : "")}
+          </div>
+        </div>`;
+      wrap.appendChild(seat);
+      if (isEdit) {
+        const sel = document.getElementById('f-prio-' + id);
         sel.addEventListener('change', () => {
           const dropping = d.priority === "p0" && sel.value !== "p0";
-          document.getElementById('e-reason-' + id).classList.toggle('dn', !dropping);
+          document.getElementById('f-why-' + id).classList.toggle('dn', !dropping);
         });
-      } else {
-        tr.innerHTML = `
-          <td><span class="mono" style="color:var(--primary); font-size:12px">${d.hid}</span></td>
-          <td><div class="rowtitle">${d.recruiter}</div><div class="sub">HM: ${d.hm}</div></td>
-          <td><span class="badge ${PRIO_BADGE[d.priority][1]}">${PRIO_BADGE[d.priority][0]}</span></td>
-          <td><span class="badge ${STATUS_BADGE[d.status][1]}">${STATUS_BADGE[d.status][0]}</span></td>
-          <td>${slaCell(d)}</td>
-          <td style="text-align:right"><button class="btn ghost sm" onclick="startEdit(${id})">Edit</button></td>`;
-        tb.appendChild(tr);
       }
     }
-    // refresh summary
     let p0 = 0, p1 = 0;
     for (const d of Object.values(DATA)) { if (d.priority === "p0") p0++; if (d.priority === "p1") p1++; }
     document.getElementById('c-p0').textContent = p0;
     document.getElementById('c-p1').textContent = p1;
   }
 
-  function startEdit(id) {
-    if (editingId !== null) { toast('Selesaikan edit baris lain dulu'); return; }
-    editingId = id;
-    renderRows();
-    const inp = document.getElementById('e-rec-' + id);
-    if (inp) inp.focus();
+  function toggleSeat(id) {
+    if (editing[id]) return;
+    const el = document.querySelectorAll('.seat')[id - 1];
+    el.classList.toggle('open');
   }
-  function cancelEdit() { editingId = null; renderRows(); }
-
-  function saveEdit(id) {
+  function startEdit(id) {
+    for (const k of Object.keys(editing)) delete editing[k];
+    editing[id] = true;
+    renderSeats();
+    const el = document.querySelectorAll('.seat')[id - 1];
+    el.classList.add('open');
+  }
+  function cancelEdit(id) { delete editing[id]; renderSeats(); }
+  function saveSeat(id) {
     const d = DATA[id];
     const oldPrio = d.priority;
-    const newPrio = document.getElementById('e-prio-' + id).value;
-    const rec = document.getElementById('e-rec-' + id).value.trim();
-    const hm = document.getElementById('e-hm-' + id).value.trim();
+    const newPrio = document.getElementById('f-prio-' + id).value;
     const dropping = oldPrio === "p0" && newPrio !== "p0";
     if (dropping) {
-      const why = document.getElementById('e-why-' + id).value;
+      const why = document.getElementById('f-reason-' + id).value;
       if (!why) { toast('Alasan bisnis wajib dipilih'); return; }
-      d.sla.why = why;
+      d.why = why;
     }
+    const rec = document.getElementById('f-rec-' + id).value.trim();
+    const hm = document.getElementById('f-hm-' + id).value.trim();
+    const od = document.getElementById('f-open-' + id).value.trim();
     if (rec) d.recruiter = rec;
     if (hm) d.hm = hm;
+    if (od) d.openDate = od;
     d.priority = newPrio;
-    if (newPrio === "p0" && (d.status === "open")) { d.sla.why = null; d.sla.badge = ["RUNNING", "b-done"]; d.sla.cls = ""; }
-    else if (newPrio !== "p0" && d.status === "open") { d.sla.badge = ["PAUSED", "b-info"]; d.sla.cls = "w"; }
-    editingId = null;
-    renderRows();
+    if (newPrio === "p0" && d.status === "open") { d.why = null; d.badge = ["RUNNING", "b-done"]; d.barCls = ""; }
+    else if (newPrio !== "p0" && d.status === "open") { d.badge = ["PAUSED", "b-info"]; d.barCls = "w"; }
+    delete editing[id];
+    renderSeats();
+    const el = document.querySelectorAll('.seat')[id - 1];
+    el.classList.add('open');
     toast('Tersimpan (mockup)');
   }
 
-  renderRows();
+  renderSeats();
+  // buka detail hiring ID pertama sebagai contoh
+  document.querySelectorAll('.seat')[0].classList.add('open');
 </script>
 </body>
 </html>
