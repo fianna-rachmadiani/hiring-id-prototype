@@ -177,8 +177,8 @@
                 <div class="bar" style="margin-top:6px"><span class="${d.barCls}" style="width:${d.pct}%"></span></div>
               </div>
             </div>
-            <div class="cap" style="margin-top:14px">Assignment</div>
-            <div class="fields ${isEdit ? "edit" : ""}" style="grid-template-columns:repeat(3,1fr)">
+            <div class="cap" style="margin-top:14px">Assignment &amp; Status</div>
+            <div class="fields ${isEdit ? "edit" : ""}" style="grid-template-columns:repeat(4,1fr)">
               <div><label>Recruiter</label>${isEdit ? `<input id="f-rec-${id}" value="${esc(d.recruiter)}" />` : `<div class="v">${d.recruiter}</div>`}</div>
               <div><label>Hiring Manager(s)</label>${isEdit ? `<input id="f-hm-${id}" value="${esc(d.hm)}" />` : `<div class="v">${d.hm}</div>`}</div>
               <div><label>Priority</label>${isEdit
@@ -188,6 +188,13 @@
                      <option value="p2"${d.priority === "p2" ? " selected" : ""}>P2 — SLA pause</option>
                    </select>`
                 : `<span class="badge ${pb[1]}">${pb[0]}</span>`}</div>
+              <div><label>Status</label>${isEdit
+                ? `<select id="f-status-${id}">
+                     <option value="open"${d.status === "open" ? " selected" : ""}>Open</option>
+                     <option value="on_hold"${d.status === "on_hold" ? " selected" : ""}>Hold</option>
+                     <option value="cancelled"${d.status === "cancelled" ? " selected" : ""}>Cancel</option>
+                   </select>`
+                : `<span class="badge ${sb[1]}">${sb[0]}</span>`}</div>
             </div>
             ${isEdit ? `
             <div class="ireason dn" id="f-why-${id}">
@@ -205,11 +212,15 @@
         </div>`;
       wrap.appendChild(seat);
       if (isEdit) {
-        const sel = document.getElementById('f-prio-' + id);
-        sel.addEventListener('change', () => {
-          const dropping = d.priority === "p0" && sel.value !== "p0";
-          document.getElementById('f-why-' + id).classList.toggle('dn', !dropping);
-        });
+        const needsReason = () => {
+          const prio = document.getElementById('f-prio-' + id).value;
+          const st = document.getElementById('f-status-' + id).value;
+          const prioDrop = d.priority === "p0" && prio !== "p0";
+          const toPause = st === "on_hold" || st === "cancelled";
+          document.getElementById('f-why-' + id).classList.toggle('dn', !(prioDrop || toPause));
+        };
+        document.getElementById('f-prio-' + id).addEventListener('change', needsReason);
+        document.getElementById('f-status-' + id).addEventListener('change', needsReason);
       }
     }
     let p0 = 0, p1 = 0;
@@ -233,10 +244,11 @@
   function cancelEdit(id) { delete editing[id]; renderSeats(); }
   function saveSeat(id) {
     const d = DATA[id];
-    const oldPrio = d.priority;
     const newPrio = document.getElementById('f-prio-' + id).value;
-    const dropping = oldPrio === "p0" && newPrio !== "p0";
-    if (dropping) {
+    const newStatus = document.getElementById('f-status-' + id).value;
+    const prioDrop = d.priority === "p0" && newPrio !== "p0";
+    const toPause = newStatus === "on_hold" || newStatus === "cancelled";
+    if (prioDrop || toPause) {
       const why = document.getElementById('f-reason-' + id).value;
       if (!why) { toast('Alasan bisnis wajib dipilih'); return; }
       d.why = why;
@@ -248,8 +260,13 @@
     if (hm) d.hm = hm;
     if (od) d.openDate = od;
     d.priority = newPrio;
-    if (newPrio === "p0" && d.status === "open") { d.why = null; d.badge = ["RUNNING", "b-done"]; d.barCls = ""; }
-    else if (newPrio !== "p0" && d.status === "open") { d.badge = ["PAUSED", "b-info"]; d.barCls = "w"; }
+    d.status = newStatus;
+    if (d.status === "open") {
+      if (d.priority === "p0") { d.why = null; d.badge = ["RUNNING", "b-done"]; d.barCls = ""; }
+      else { d.badge = ["PAUSED", "b-info"]; d.barCls = "w"; }
+    } else {
+      d.badge = ["PAUSED", "b-info"]; d.barCls = "w";
+    }
     delete editing[id];
     renderSeats();
     const el = document.querySelectorAll('.seat')[id - 1];
