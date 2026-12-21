@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup (HCMS style) — Hiring ID Prioritization & SLA Tracking</title>
+<style>
+  /* HCMS (Astro) design tokens — mirrors frontend/src/app/globals.css */
+  :root {
+    --background:#ffffff; --foreground:#212121; --muted:#f4f5f6; --muted-fg:#646464;
+    --border:#e9e9e9; --primary:#246ee5; --primary-hover:#194da0; --primary-fg:#ffffff;
+    --secondary:#e9f1fc; --secondary-fg:#194da0;
+    --success:#16a34a; --success-bg:#dcfce7; --success-fg:#15803d;
+    --warning-bg:#fef3c7; --warning-fg:#b45309;
+    --destructive:#ff1e00; --destructive-bg:#fee2e2; --destructive-fg:#b91c1c;
+    --purple-bg:#f3e8ff; --purple-fg:#7c3aed;
+    --radius:12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; background:#f7f8fa; color:var(--foreground); font-size:14px; line-height:1.45; }
+  .wrap { max-width:1240px; margin:0 auto; padding:28px 24px; }
+  .topbar { display:flex; align-items:center; gap:10px; color:var(--muted-fg); font-size:13px; margin-bottom:20px; }
+  .topbar .dot { width:8px; height:8px; border-radius:99px; background:var(--primary); }
+  .h1 { font-size:24px; font-weight:700; margin:0; letter-spacing:-0.01em; }
+  .sub { color:var(--muted-fg); margin-top:4px; font-size:13px; }
+  .card { background:var(--background); border:1px solid var(--border); border-radius:var(--radius); }
+  .pad { padding:18px; }
+  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .between { justify-content:space-between; }
+  .badge { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid transparent; white-space:nowrap; }
+  .b-secondary { background:var(--secondary); color:var(--secondary-fg); }
+  .b-red { background:var(--destructive-bg); color:var(--destructive-fg); }
+  .b-amber { background:var(--warning-bg); color:var(--warning-fg); }
+  .b-green { background:var(--success-bg); color:var(--success-fg); }
+  .b-purple { background:var(--purple-bg); color:var(--purple-fg); }
+  .b-slate { background:#eef0f2; color:#3f4650; }
+  .b-outline { border-color:var(--border); color:var(--muted-fg); background:#fff; }
+  .btn { border:1px solid var(--border); background:#fff; color:var(--foreground); padding:7px 14px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:.15s; }
+  .btn:hover { background:var(--muted); }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:var(--primary-fg); }
+  .btn-primary:hover { background:var(--primary-hover); }
+  .btn-danger { background:#fff; border-color:#fecaca; color:var(--destructive-fg); }
+  .btn-sm { padding:5px 10px; font-size:12px; border-radius:9px; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--border); padding:0 10px; }
+  .tab { padding:12px 14px; font-weight:600; color:var(--muted-fg); border-bottom:2px solid transparent; cursor:pointer; }
+  .tab.active { color:var(--primary); border-color:var(--primary); }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted-fg); padding:10px 14px; border-bottom:1px solid var(--border); white-space:nowrap; background:#fafbfc; }
+  td { padding:13px 14px; border-bottom:1px solid #f1f2f4; vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  tr.expanded td { background:#f8fafc; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:var(--primary); }
+  .muted { color:var(--muted-fg); }
+  .small { font-size:12px; }
+  .progress { height:8px; border-radius:999px; background:var(--muted); overflow:hidden; width:110px; }
+  .progress > span { display:block; height:100%; border-radius:999px; }
+  .detail { background:#f8fafc; border-top:1px solid var(--border); padding:18px; }
+  .grid { display:grid; gap:12px; }
+  .g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .field label { display:block; font-size:11px; color:var(--muted-fg); margin-bottom:3px; }
+  .field .v { font-weight:600; }
+  .panel { border:1px solid var(--border); border-radius:10px; background:#fff; padding:14px; }
+  .panel h4 { margin:0 0 10px; font-size:13px; }
+  .summary { display:flex; gap:8px; flex-wrap:wrap; }
+  .sum-chip { display:flex; align-items:center; gap:6px; border:1px solid var(--border); background:#fff; padding:6px 11px; border-radius:10px; font-size:12px; }
+  .sum-chip b { font-size:13px; }
+  .modal-back { position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .modal-back.open { display:flex; }
+  .modal { background:#fff; border-radius:14px; max-width:460px; width:100%; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,.2); }
+  .modal h3 { margin:0 0 4px; font-size:16px; }
+  select, textarea, input[type=text] { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:10px; font:inherit; background:#fff; }
+  textarea { min-height:70px; resize:vertical; }
+  .modal .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+  .note { font-size:12px; color:var(--muted-fg); margin-top:6px; }
+  .divider { height:1px; background:var(--border); margin:14px 0; }
+  .toast { position:fixed; right:20px; bottom:20px; background:#212121; color:#fff; padding:10px 14px; border-radius:10px; font-size:13px; opacity:0; transform:translateY(8px); transition:.2s; pointer-events:none; }
+  .toast.show { opacity:1; transform:none; }
+  .sidebar { position:fixed; left:0; top:0; bottom:0; width:56px; background:#fff; border-right:1px solid var(--border); display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 0; }
+  .nav { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted-fg); }
+  .nav.active { background:var(--secondary); color:var(--primary); }
+  .nav:hover { background:var(--muted); }
+  .page { margin-left:56px; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="nav active">◉</div>
+  <div class="nav">⬒</div>
+  <div class="nav">◎</div>
+  <div class="nav">✎</div>
+  <div class="nav">⚙</div>
+</div>
+<div class="page">
+<div class="wrap">
+  <div class="topbar"><span class="dot"></span> ATS / Requisitions / <span class="muted">Category Management</span> <span class="badge b-secondary" style="margin-left:auto">MOCKUP — tampilan HCMS</span></div>
+
+  <!-- Requisition header -->
+  <div class="row between" style="align-items:flex-start">
+    <div>
+      <div class="row" style="gap:10px">
+        <button class="btn btn-sm" aria-label="Back">←</button>
+        <h1 class="h1">Category Management</h1>
+        <span class="badge b-green">OPEN</span>
+      </div>
+      <div class="sub">Jakarta · Headcount 3 · 3 Hiring IDs</div>
+      <div class="summary" style="margin-top:10px">
+        <div class="sum-chip"><span class="badge b-red">P0</span><b>1</b></div>
+        <div class="sum-chip"><span class="badge b-amber">P1</span><b>2</b></div>
+        <div class="sum-chip"><span class="badge b-slate">P2</span><b>0</b></div>
+        <div class="sum-chip"><span class="badge b-green">Open</span><b>2</b></div>
+        <div class="sum-chip"><span class="badge b-slate">On Hold</span><b>0</b></div>
+        <div class="sum-chip"><span class="badge b-slate">Cancelled</span><b>1</b></div>
+        <div class="sum-chip"><span class="badge b-purple">Paused</span><b>1</b></div>
+        <div class="sum-chip">Longest ongoing SLA <b>10 working days</b></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn btn-sm">Edit</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="card" style="margin-top:18px; overflow:hidden">
+    <div class="tabs">
+      <div class="tab">Overview</div>
+      <div class="tab active">Hiring IDs</div>
+      <div class="tab">Pipeline</div>
+      <div class="tab">Candidates</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Hiring ID</th>
+          <th>Recruiter</th>
+          <th>Direct Manager</th>
+          <th>Hiring Manager(s)</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Assigned Candidate</th>
+          <th>Open Date</th>
+          <th>Target SLA</th>
+          <th>Ongoing SLA</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="mono">EMP-CM-2026-001</span></td>
+          <td>Rina</td>
+          <td>Andi</td>
+          <td>Andi</td>
+          <td><span class="badge b-red">P0</span></td>
+          <td><span class="badge b-green">OPEN</span></td>
+          <td><span class="badge b-secondary">Budi</span></td>
+          <td class="muted">1 Dec 2026</td>
+          <td class="muted">14d</td>
+          <td>
+            <div class="row">
+              <div class="progress"><span style="width:71%;background:var(--success)"></span></div>
+              <span class="small"><b>10d</b> / 14d</span>
+            </div>
+            <span class="badge b-green" style="margin-top:4px">RUNNING</span>
+          </td>
+          <td><button class="btn btn-sm">Hide</button></td>
+        </tr>
+        <tr class="expanded">
+          <td colspan="11" style="padding:0">
+            <div class="detail">
+              <div class="row between" style="margin-bottom:12px">
+                <div class="row">
+                  <span class="mono">EMP-CM-2026-001</span>
+                  <span class="badge b-red">P0</span>
+                  <span class="badge b-green">OPEN</span>
+                </div>
+                <div class="row">
+                  <select id="prioSelect" style="width:auto" onchange="onPriorityChange(this.value)">
+                    <option value="p0" selected>Priority: P0</option>
+                    <option value="p1">Priority: P1 (pause SLA)</option>
+                    <option value="p2">Priority: P2 (pause SLA)</option>
+                  </select>
+                  <button class="btn btn-sm btn-danger" onclick="openReason('hold','Hold')">Hold</button>
+                  <button class="btn btn-sm btn-danger" onclick="openReason('cancel','Cancel')">Cancel</button>
+                  <button class="btn btn-sm">Edit assignment</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>SLA Tracking</h4>
+                <div class="grid g4">
+                  <div class="field"><label>Open Date</label><div class="v">1 Dec 2026</div></div>
+                  <div class="field"><label>Target SLA</label><div class="v">14 working days</div></div>
+                  <div class="field"><label>Expected Close</label><div class="v">19 Dec 2026</div></div>
+                  <div class="field"><label>Ongoing SLA</label><div class="v">10 working days <span class="badge b-green">running</span></div></div>
+                </div>
+                <div class="divider"></div>
+                <div class="grid g3">
+                  <div class="field"><label>Recruiter</label><div class="v">Rina</div></div>
+                  <div class="field"><label>Direct Manager</label><div class="v">Andi</div></div>
+                  <div class="field"><label>Hiring Manager(s)</label><div class="v">Andi, Sari</div></div>
+                </div>
+              </div>
+              <div class="note">SLA jalan hanya saat status Open/Offer dan priority P0. Pause sebelum 17:00 WIB → hari itu tidak dihitung; setelah 17:00 → dihitung. Saat Offer SLA tetap jalan; Filled (sign offer) menghentikan.</div>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td><span class="mono">EMP-CM-2026-002</span></td>
+          <td>Bima</td>
+          <td>Sari</td>
+          <td>Sari</td>
+          <td><span class="badge b-amber">P1</span></td>
+          <td><span class="badge b-green">OPEN</span></td>
+          <td><span class="muted">—</span></td>
+          <td class="muted">1 Dec 2026</td>
+          <td class="muted">14d</td>
+          <td>
+            <div class="row">
+              <div class="progress"><span style="width:36%;background:var(--warning-fg)"></span></div>
+              <span class="small"><b>5d</b> / 14d</span>
+            </div>
+            <span class="badge b-purple" style="margin-top:4px">PAUSED</span>
+            <div class="small muted" style="margin-top:4px">Paused sejak 8 Dec — business priority shifted</div>
+          </td>
+          <td><button class="btn btn-sm">View</button></td>
+        </tr>
+
+        <tr>
+          <td><span class="mono">EMP-CM-2026-003</span></td>
+          <td>Rina</td>
+          <td>Tono</td>
+          <td>Tono</td>
+          <td><span class="badge b-amber">P1</span></td>
+          <td><span class="badge b-slate">CANCELLED</span></td>
+          <td><span class="muted">—</span></td>
+          <td class="muted">1 Dec 2026</td>
+          <td class="muted">14d</td>
+          <td>
+            <div class="row">
+              <div class="progress"><span style="width:29%;background:#9ca3af"></span></div>
+              <span class="small"><b>4d</b> / 14d</span>
+            </div>
+            <span class="badge b-purple" style="margin-top:4px">PAUSED</span>
+            <div class="small muted" style="margin-top:4px">Restore → status Open; SLA tetap pause sampai priority P0</div>
+          </td>
+          <td><button class="btn btn-sm">Restore</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:14px">
+    Catatan mockup: aksi (priority, hold, cancel, resume/restore) hanya untuk PP + Admin; bulk edit memungkinkan pilih beberapa Hiring ID sekaligus.
+  </div>
+</div>
+</div>
+
+<!-- Business reason modal -->
+<div class="modal-back" id="reasonModal">
+  <div class="modal">
+    <h3 id="reasonTitle">Pause SLA — On Hold</h3>
+    <p class="small muted" style="margin:0 0 12px">Alasan bisnis wajib diisi. Ini menutup celah naik-turun priority untuk menyelamatkan SLA.</p>
+    <label class="small" style="font-weight:600">Reason</label>
+    <select id="reasonSelect" onchange="toggleNote()">
+      <option value="">Pilih alasan…</option>
+      <option value="hm_defer">HM minta tunda</option>
+      <option value="budget_freeze">Budget freeze</option>
+      <option value="reorg_scope">Reorg / perubahan scope</option>
+      <option value="priority_shift">Prioritas bisnis bergeser</option>
+      <option value="others">Others</option>
+    </select>
+    <div id="noteWrap" style="display:none;margin-top:10px">
+      <label class="small" style="font-weight:600">Catatan (wajib untuk Others)</label>
+      <textarea placeholder="Jelaskan alasannya…"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="closeReason()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveReason()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let pending = null;
+  function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+  function onPriorityChange(v){ if(v==='p0'){ toast('Priority di-set P0 — SLA resume'); return; } openReason('priority', 'Priority → ' + v.toUpperCase()); }
+  function openReason(kind, label){ pending = kind; document.getElementById('reasonTitle').textContent = 'Pause SLA — ' + label; document.getElementById('reasonModal').classList.add('open'); }
+  function closeReason(){ document.getElementById('reasonModal').classList.remove('open'); }
+  function toggleNote(){ document.getElementById('noteWrap').style.display = document.getElementById('reasonSelect').value === 'others' ? 'block' : 'none'; }
+  function saveReason(){
+    const r = document.getElementById('reasonSelect').value;
+    if(!r){ toast('Alasan wajib dipilih'); return; }
+    closeReason(); toast('Tersimpan — SLA pause di nilai terakhir (mockup)');
+  }
+</script>
+</body>
+</html>
