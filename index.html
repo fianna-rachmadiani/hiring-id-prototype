@@ -3,265 +3,368 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mockup (HCMS style) — Hiring ID Prioritization & SLA Tracking</title>
+<title>Astro HCMS — Requisition Detail (Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  /* HCMS (Astro) design tokens — mirrors frontend/src/app/globals.css */
+  /* ── Astro HCMS design tokens (frontend/src/app/globals.css, theme "astro") ── */
   :root {
-    --background:#ffffff; --foreground:#212121; --muted:#f4f5f6; --muted-fg:#646464;
-    --border:#e9e9e9; --primary:#246ee5; --primary-hover:#194da0; --primary-fg:#ffffff;
-    --secondary:#e9f1fc; --secondary-fg:#194da0;
-    --success:#16a34a; --success-bg:#dcfce7; --success-fg:#15803d;
-    --warning-bg:#fef3c7; --warning-fg:#b45309;
-    --destructive:#ff1e00; --destructive-bg:#fee2e2; --destructive-fg:#b91c1c;
-    --purple-bg:#f3e8ff; --purple-fg:#7c3aed;
-    --radius:12px;
+    --background: #ffffff;
+    --foreground: #212121;
+    --card: #ffffff;
+    --muted: #e9e9e9;
+    --muted-foreground: #646464;
+    --border: #e9e9e9;
+    --input: #e9e9e9;
+    --primary: #246ee5;
+    --primary-hover: #194da0;
+    --primary-foreground: #ffffff;
+    --secondary: #e9f1fc;
+    --secondary-foreground: #246ee5;
+    --accent: #e9f1fc;
+    --accent-foreground: #194da0;
+    --destructive: #ff1e00;
+    --destructive-strong: #c9250b;
+    --success: #16a34a;
+    --success-strong: #15803d;
+    --warning: #e9a23b;
+    --warning-strong: #a16207;
+    --info: #3b5bdb;
+    --radius: 8px;      /* --radius-lg */
+    --radius-md: 6.4px; /* --radius-md */
+    --radius-xl: 11.2px;/* --radius-xl (Card) */
   }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; background:#f7f8fa; color:var(--foreground); font-size:14px; line-height:1.45; }
-  .wrap { max-width:1240px; margin:0 auto; padding:28px 24px; }
-  .topbar { display:flex; align-items:center; gap:10px; color:var(--muted-fg); font-size:13px; margin-bottom:20px; }
-  .topbar .dot { width:8px; height:8px; border-radius:99px; background:var(--primary); }
-  .h1 { font-size:24px; font-weight:700; margin:0; letter-spacing:-0.01em; }
-  .sub { color:var(--muted-fg); margin-top:4px; font-size:13px; }
-  .card { background:var(--background); border:1px solid var(--border); border-radius:var(--radius); }
-  .pad { padding:18px; }
-  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .between { justify-content:space-between; }
-  .badge { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid transparent; white-space:nowrap; }
-  .b-secondary { background:var(--secondary); color:var(--secondary-fg); }
-  .b-red { background:var(--destructive-bg); color:var(--destructive-fg); }
-  .b-amber { background:var(--warning-bg); color:var(--warning-fg); }
-  .b-green { background:var(--success-bg); color:var(--success-fg); }
-  .b-purple { background:var(--purple-bg); color:var(--purple-fg); }
-  .b-slate { background:#eef0f2; color:#3f4650; }
-  .b-outline { border-color:var(--border); color:var(--muted-fg); background:#fff; }
-  .btn { border:1px solid var(--border); background:#fff; color:var(--foreground); padding:7px 14px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:.15s; }
-  .btn:hover { background:var(--muted); }
-  .btn-primary { background:var(--primary); border-color:var(--primary); color:var(--primary-fg); }
-  .btn-primary:hover { background:var(--primary-hover); }
-  .btn-danger { background:#fff; border-color:#fecaca; color:var(--destructive-fg); }
-  .btn-sm { padding:5px 10px; font-size:12px; border-radius:9px; }
-  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--border); padding:0 10px; }
-  .tab { padding:12px 14px; font-weight:600; color:var(--muted-fg); border-bottom:2px solid transparent; cursor:pointer; }
-  .tab.active { color:var(--primary); border-color:var(--primary); }
-  table { width:100%; border-collapse:collapse; }
-  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted-fg); padding:10px 14px; border-bottom:1px solid var(--border); white-space:nowrap; background:#fafbfc; }
-  td { padding:13px 14px; border-bottom:1px solid #f1f2f4; vertical-align:middle; }
-  tr:last-child td { border-bottom:none; }
-  tr.expanded td { background:#f8fafc; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:var(--primary); }
-  .muted { color:var(--muted-fg); }
-  .small { font-size:12px; }
-  .progress { height:8px; border-radius:999px; background:var(--muted); overflow:hidden; width:110px; }
-  .progress > span { display:block; height:100%; border-radius:999px; }
-  .detail { background:#f8fafc; border-top:1px solid var(--border); padding:18px; }
-  .grid { display:grid; gap:12px; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* ── App shell: sidebar 240px + header h-14 + main p-6 (authenticated layout) ── */
+  .shell { display: flex; height: 100vh; overflow: hidden; }
+  .sidebar { width: 240px; flex-shrink: 0; border-right: 1px solid var(--border); background: var(--background); overflow-y: auto; padding: 12px 10px; }
+  .side-brand { display: flex; align-items: center; gap: 8px; padding: 6px 10px 14px; font-weight: 800; font-size: 15px; }
+  .side-brand .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+  .side-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); padding: 14px 10px 4px; }
+  .navlink { position: relative; display: flex; align-items: center; gap: 12px; border-radius: var(--radius-md); padding: 10px 12px; font-size: 14px; font-weight: 700; color: var(--foreground); cursor: pointer; }
+  .navlink:hover { background: rgba(233,241,252,.6); }
+  .navlink.active { background: var(--secondary); color: var(--secondary-foreground); }
+  .navlink.active::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 0 999px 999px 0; background: var(--primary); }
+  .navlink svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { height: 56px; border-bottom: 1px solid var(--border); background: var(--background); display: flex; align-items: center; gap: 12px; padding: 0 16px; flex-shrink: 0; }
+  .topbar .spacer { flex: 1; }
+  .avatar-chip { display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .avatar-chip:hover { background: var(--muted); }
+  .avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  .avatar-chip .name { font-size: 14px; font-weight: 700; }
+  .content { flex: 1; overflow-y: auto; padding: 24px; }
+
+  /* ── Page primitives (mirrors shadcn components in the app) ── */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .muted { color: var(--muted-foreground); }
+  .small { font-size: 12px; }
+  .iconbtn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; border-radius: var(--radius-md); cursor: pointer; color: var(--foreground); }
+  .iconbtn:hover { background: var(--muted); }
+  .iconbtn svg { width: 16px; height: 16px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--radius-md); border: 1px solid transparent; background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: var(--primary-hover); }
+  .btn.outline { background: var(--background); border-color: var(--border); color: var(--foreground); }
+  .btn.outline:hover { background: var(--muted); }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 12.8px; border-radius: var(--radius-md); }
+
+  /* Badge: h-5 rounded-full px-2 text-xs font-medium — variants mirror badge.tsx */
+  .badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
+  .b-open    { background: rgba(36,110,229,.10); color: var(--primary); }
+  .b-offer   { background: rgba(59,91,219,.10);  color: var(--info); }
+  .b-hold    { background: rgba(233,162,59,.10); color: var(--warning-strong); }
+  .b-filled  { background: rgba(22,163,74,.10);  color: var(--success-strong); }
+  .b-cancel  { background: rgba(255,30,0,.10);   color: var(--destructive-strong); }
+  .b-p0      { background: rgba(255,30,0,.10);   color: var(--destructive-strong); }
+  .b-p1      { background: rgba(233,162,59,.10); color: var(--warning-strong); }
+  .b-p2      { background: rgba(59,91,219,.10);  color: var(--info); }
+  .b-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+  .b-outline { border-color: var(--border); color: var(--foreground); background: var(--background); }
+  .b-info    { background: rgba(59,91,219,.10);  color: var(--info); }
+
+  /* Tabs (variant="line"): transparent list, active = foreground underline */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 4px; }
+  .tab { position: relative; padding: 6px 6px; font-size: 14px; font-weight: 500; color: rgba(33,33,33,.6); cursor: pointer; }
+  .tab:hover { color: var(--foreground); }
+  .tab.active { color: var(--foreground); }
+  .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--foreground); border-radius: 999px; }
+
+  /* Table: text-sm, header bg muted/50, rows p-2 */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { background: rgba(233,233,233,.5); }
+  th { text-align: left; font-weight: 600; color: var(--muted-foreground); font-size: 12px; padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
+  tbody tr:hover td { background: rgba(233,233,233,.3); }
+  tr.expanded td { background: #fbfcfe; }
+  tr.expanded:hover td { background: #fbfcfe; }
+
+  /* Progress: h-2 rounded-full, track bg-muted */
+  .progress { height: 8px; border-radius: 999px; background: var(--muted); overflow: hidden; width: 110px; }
+  .progress > span { display: block; height: 100%; border-radius: 999px; background: var(--success); }
+  .progress > span.warn { background: var(--warning); }
+  .progress > span.bad { background: var(--destructive); }
+
+  /* Detail panel: Card border-primary/20 bg-secondary/20 */
+  .detail { padding: 16px; border-top: 1px solid var(--border); background: #fbfcfe; }
+  .panel { border: 1px solid rgba(36,110,229,.2); border-radius: var(--radius); background: #ffffff; padding: 14px; }
+  .panel h4 { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+  .grid { display: grid; gap: 12px; }
   .g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  .field label { display:block; font-size:11px; color:var(--muted-fg); margin-bottom:3px; }
-  .field .v { font-weight:600; }
-  .panel { border:1px solid var(--border); border-radius:10px; background:#fff; padding:14px; }
-  .panel h4 { margin:0 0 10px; font-size:13px; }
-  .summary { display:flex; gap:8px; flex-wrap:wrap; }
-  .sum-chip { display:flex; align-items:center; gap:6px; border:1px solid var(--border); background:#fff; padding:6px 11px; border-radius:10px; font-size:12px; }
-  .sum-chip b { font-size:13px; }
-  .modal-back { position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
-  .modal-back.open { display:flex; }
-  .modal { background:#fff; border-radius:14px; max-width:460px; width:100%; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,.2); }
-  .modal h3 { margin:0 0 4px; font-size:16px; }
-  select, textarea, input[type=text] { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:10px; font:inherit; background:#fff; }
-  textarea { min-height:70px; resize:vertical; }
-  .modal .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
-  .note { font-size:12px; color:var(--muted-fg); margin-top:6px; }
-  .divider { height:1px; background:var(--border); margin:14px 0; }
-  .toast { position:fixed; right:20px; bottom:20px; background:#212121; color:#fff; padding:10px 14px; border-radius:10px; font-size:13px; opacity:0; transform:translateY(8px); transition:.2s; pointer-events:none; }
-  .toast.show { opacity:1; transform:none; }
-  .sidebar { position:fixed; left:0; top:0; bottom:0; width:56px; background:#fff; border-right:1px solid var(--border); display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 0; }
-  .nav { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted-fg); }
-  .nav.active { background:var(--secondary); color:var(--primary); }
-  .nav:hover { background:var(--muted); }
-  .page { margin-left:56px; }
+  .field label { display: block; font-size: 12px; color: var(--muted-foreground); margin-bottom: 2px; }
+  .field .v { font-weight: 700; }
+  .summary { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sum-chip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--card); padding: 6px 10px; border-radius: var(--radius-md); font-size: 12px; }
+  .sum-chip b { font-size: 13px; }
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  .note { font-size: 12px; color: var(--muted-foreground); margin-top: 6px; }
+
+  /* Select / textarea — app input style: h-9 border rounded-md */
+  select, textarea { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--input); border-radius: var(--radius-md); font: inherit; font-size: 14px; background: var(--background); color: var(--foreground); }
+  textarea { height: auto; min-height: 70px; padding: 8px 10px; resize: vertical; }
+
+  /* Dialog (shadcn): rounded-lg, shadow, overlay */
+  .modal-back { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal-back.open { display: flex; }
+  .modal { background: var(--card); border-radius: var(--radius); max-width: 440px; width: 100%; padding: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.18); }
+  .modal h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+  .modal label.small { font-weight: 700; font-size: 12px; }
+  .modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--foreground); color: #fff; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; z-index: 60; }
+  .toast.show { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
-<div class="sidebar">
-  <div class="nav active">◉</div>
-  <div class="nav">⬒</div>
-  <div class="nav">◎</div>
-  <div class="nav">✎</div>
-  <div class="nav">⚙</div>
-</div>
-<div class="page">
-<div class="wrap">
-  <div class="topbar"><span class="dot"></span> ATS / Requisitions / <span class="muted">Category Management</span> <span class="badge b-secondary" style="margin-left:auto">MOCKUP — tampilan HCMS</span></div>
+<div class="shell">
+  <!-- Sidebar (components/layout/sidebar.tsx): w-60, grouped nav -->
+  <aside class="sidebar">
+    <div class="side-brand"><span class="mark">A</span> Astro HCMS</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg> OKR Achievement</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0010 0V4z"/></svg> Company Achievement</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Metric Alignment</div>
+    <div class="side-label">OKR</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> OKRs</div>
+    <div class="side-label">ATS</div>
+    <div class="navlink active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg> Requisitions</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11h5M17 15h5"/></svg> Candidates</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.5L11 16M16.5 7.5L13 16"/></svg> Pipelines</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Reports</div>
+    <div class="side-label">FLOOP</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/></svg> Request</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg> Submit Feedback</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2M5 5h14l3 7v7H2v-7l3-7z"/></svg> Received</div>
+    <div class="side-label">ADMIN</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg> Cycles</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3l-9 9M15 3l6 6M3 21l6-6"/></svg> Units of Measurement</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4c4-2 8 2 12 0v10c-4 2-8-2-12 0"/></svg> Company Goals</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h6"/></svg> Org Structure</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5M15 20c0-2 1.5-4 4-4 2 0 3 1 3 2"/></svg> Teams</div>
+    <div class="navlink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Users</div>
+  </aside>
 
-  <!-- Requisition header -->
-  <div class="row between" style="align-items:flex-start">
-    <div>
-      <div class="row" style="gap:10px">
-        <button class="btn btn-sm" aria-label="Back">←</button>
-        <h1 class="h1">Category Management</h1>
-        <span class="badge b-green">OPEN</span>
+  <div class="main">
+    <!-- Header (components/layout/header.tsx): h-14 border-b -->
+    <div class="topbar">
+      <span style="font-weight:800; font-size:15px; display:flex; align-items:center; gap:8px"><span class="side-brand" style="padding:0"><span class="mark">A</span></span> Astro HCMS</span>
+      <span class="spacer"></span>
+      <button class="iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></button>
+      <div class="avatar-chip"><span class="avatar">AR</span><span class="name">Admin Review</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </div>
-      <div class="sub">Jakarta · Headcount 3 · 3 Hiring IDs</div>
-      <div class="summary" style="margin-top:10px">
-        <div class="sum-chip"><span class="badge b-red">P0</span><b>1</b></div>
-        <div class="sum-chip"><span class="badge b-amber">P1</span><b>2</b></div>
-        <div class="sum-chip"><span class="badge b-slate">P2</span><b>0</b></div>
-        <div class="sum-chip"><span class="badge b-green">Open</span><b>2</b></div>
-        <div class="sum-chip"><span class="badge b-slate">On Hold</span><b>0</b></div>
-        <div class="sum-chip"><span class="badge b-slate">Cancelled</span><b>1</b></div>
-        <div class="sum-chip"><span class="badge b-purple">Paused</span><b>1</b></div>
-        <div class="sum-chip">Longest ongoing SLA <b>10 working days</b></div>
+    </div>
+
+    <div class="content">
+      <!-- Breadcrumb-ish top row -->
+      <div class="row" style="color:var(--muted-foreground); font-size:13px; margin-bottom:14px">
+        ATS / Requisitions / <span style="color:var(--foreground); font-weight:600">Category Management</span>
+        <span class="badge b-secondary" style="margin-left:auto">PROTOTYPE</span>
+      </div>
+
+      <!-- Requisition header -->
+      <div class="row between" style="align-items:flex-start">
+        <div>
+          <div class="row" style="gap:10px">
+            <button class="iconbtn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <h1 style="font-size:24px; font-weight:700; margin:0; line-height:1.2">Category Management</h1>
+            <span class="badge b-open">OPEN</span>
+          </div>
+          <div class="muted" style="margin-top:4px">Jakarta · Headcount 3 · 3 Hiring IDs</div>
+          <!-- Requisition summary (PRD UI-04) -->
+          <div class="summary" style="margin-top:10px">
+            <div class="sum-chip"><span class="badge b-p0">P0</span><b>1</b></div>
+            <div class="sum-chip"><span class="badge b-p1">P1</span><b>2</b></div>
+            <div class="sum-chip"><span class="badge b-p2">P2</span><b>0</b></div>
+            <div class="sum-chip"><span class="badge b-open">Open</span><b>2</b></div>
+            <div class="sum-chip"><span class="badge b-cancel">Cancelled</span><b>1</b></div>
+            <div class="sum-chip"><span class="badge b-info">Paused</span><b>2</b></div>
+            <div class="sum-chip">Longest ongoing SLA&nbsp;<b>10 working days</b></div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn outline sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg> Edit</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="card" style="margin-top:18px; overflow:hidden">
+        <div class="tabs" style="padding:0 10px; margin-bottom:0">
+          <div class="tab">Overview</div>
+          <div class="tab active">Hiring IDs</div>
+          <div class="tab">Pipeline</div>
+          <div class="tab">Candidates</div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Hiring ID</th>
+              <th>Recruiter</th>
+              <th>Direct Manager</th>
+              <th>Hiring Manager(s)</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Assigned Candidate</th>
+              <th>Open Date</th>
+              <th>Target SLA</th>
+              <th>Ongoing SLA</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono" style="color:var(--primary); font-size:12px">EMP-CAT-2026-001</span></td>
+              <td>Rina</td>
+              <td>Andi</td>
+              <td>Andi</td>
+              <td><span class="badge b-p0">P0</span></td>
+              <td><span class="badge b-open">OPEN</span></td>
+              <td><span class="badge b-secondary">Budi</span></td>
+              <td class="muted">1 Dec 2026</td>
+              <td class="muted">14d</td>
+              <td>
+                <div class="row">
+                  <div class="progress"><span style="width:71%"></span></div>
+                  <span class="small"><b>10d</b> / 14d</span>
+                </div>
+                <span class="badge b-filled" style="margin-top:4px">RUNNING</span>
+              </td>
+              <td><button class="iconbtn" aria-label="Hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+            </tr>
+            <tr class="expanded">
+              <td colspan="11" style="padding:0">
+                <div class="detail">
+                  <div class="row between" style="margin-bottom:12px">
+                    <div class="row">
+                      <span class="mono" style="color:var(--primary); font-size:13px">EMP-CAT-2026-001</span>
+                      <button class="iconbtn" style="width:22px;height:22px" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button>
+                      <span class="badge b-p0">P0</span>
+                      <span class="badge b-open">OPEN</span>
+                    </div>
+                    <div class="row">
+                      <select id="prioSelect" style="width:auto" onchange="onPriorityChange(this.value)">
+                        <option value="p0" selected>Priority: P0</option>
+                        <option value="p1">Priority: P1 (pause SLA)</option>
+                        <option value="p2">Priority: P2 (pause SLA)</option>
+                      </select>
+                      <button class="btn outline sm" onclick="openReason('hold','Hold')">Hold</button>
+                      <button class="btn outline sm" onclick="openReason('cancel','Cancel')">Cancel</button>
+                      <button class="btn outline sm">Edit assignment</button>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <h4>SLA Tracking</h4>
+                    <div class="grid g4">
+                      <div class="field"><label>Open Date</label><div class="v">1 Dec 2026</div></div>
+                      <div class="field"><label>Target SLA</label><div class="v">14 working days</div></div>
+                      <div class="field"><label>Expected Close</label><div class="v">19 Dec 2026</div></div>
+                      <div class="field"><label>Ongoing SLA</label><div class="v">10 working days <span class="badge b-filled">running</span></div></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="grid g3">
+                      <div class="field"><label>Recruiter</label><div class="v">Rina</div></div>
+                      <div class="field"><label>Direct Manager</label><div class="v">Andi</div></div>
+                      <div class="field"><label>Hiring Manager(s)</label><div class="v">Andi, Sari</div></div>
+                    </div>
+                  </div>
+                  <div class="note">SLA berjalan hanya saat status Open/Offer dan priority P0 (hari kerja Senin–Jumat, libur nasional + cuti bersama dikecualikan, cutoff 17:00 WIB). Saat Offer SLA tetap jalan; Filled (sign offer) menghentikan final.</div>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="mono" style="color:var(--primary); font-size:12px">EMP-CAT-2026-002</span></td>
+              <td>Bima</td>
+              <td>Sari</td>
+              <td>Sari</td>
+              <td><span class="badge b-p1">P1</span></td>
+              <td><span class="badge b-open">OPEN</span></td>
+              <td><span class="muted">—</span></td>
+              <td class="muted">1 Dec 2026</td>
+              <td class="muted">14d</td>
+              <td>
+                <div class="row">
+                  <div class="progress"><span class="warn" style="width:36%"></span></div>
+                  <span class="small"><b>5d</b> / 14d</span>
+                </div>
+                <span class="badge b-info" style="margin-top:4px">PAUSED</span>
+                <div class="small muted" style="margin-top:4px">Pause sejak 8 Dec — Business priority shifted</div>
+              </td>
+              <td><button class="iconbtn" aria-label="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+            </tr>
+
+            <tr>
+              <td><span class="mono" style="color:var(--primary); font-size:12px">EMP-CAT-2026-003</span></td>
+              <td>Rina</td>
+              <td>Tono</td>
+              <td>Tono</td>
+              <td><span class="badge b-p0">P0</span></td>
+              <td><span class="badge b-cancel">CANCELLED</span></td>
+              <td><span class="muted">—</span></td>
+              <td class="muted">1 Dec 2026</td>
+              <td class="muted">14d</td>
+              <td>
+                <div class="row">
+                  <div class="progress"><span class="bad" style="width:29%"></span></div>
+                  <span class="small"><b>4d</b> / 14d</span>
+                </div>
+                <span class="badge b-info" style="margin-top:4px">PAUSED</span>
+                <div class="small muted" style="margin-top:4px">Restore → status Open; SLA tetap pause sampai priority P0</div>
+              </td>
+              <td><button class="btn sm">Restore</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top:14px">
+        Catatan: aksi pause/resume (ubah priority, hold, cancel, resume, restore) hanya untuk PP + Admin; bulk edit tersedia untuk pilih beberapa Hiring ID sekaligus.
       </div>
     </div>
-    <div class="row">
-      <button class="btn btn-sm">Edit</button>
-    </div>
-  </div>
-
-  <!-- Tabs -->
-  <div class="card" style="margin-top:18px; overflow:hidden">
-    <div class="tabs">
-      <div class="tab">Overview</div>
-      <div class="tab active">Hiring IDs</div>
-      <div class="tab">Pipeline</div>
-      <div class="tab">Candidates</div>
-    </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Hiring ID</th>
-          <th>Recruiter</th>
-          <th>Direct Manager</th>
-          <th>Hiring Manager(s)</th>
-          <th>Priority</th>
-          <th>Status</th>
-          <th>Assigned Candidate</th>
-          <th>Open Date</th>
-          <th>Target SLA</th>
-          <th>Ongoing SLA</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="mono">EMP-CM-2026-001</span></td>
-          <td>Rina</td>
-          <td>Andi</td>
-          <td>Andi</td>
-          <td><span class="badge b-red">P0</span></td>
-          <td><span class="badge b-green">OPEN</span></td>
-          <td><span class="badge b-secondary">Budi</span></td>
-          <td class="muted">1 Dec 2026</td>
-          <td class="muted">14d</td>
-          <td>
-            <div class="row">
-              <div class="progress"><span style="width:71%;background:var(--success)"></span></div>
-              <span class="small"><b>10d</b> / 14d</span>
-            </div>
-            <span class="badge b-green" style="margin-top:4px">RUNNING</span>
-          </td>
-          <td><button class="btn btn-sm">Hide</button></td>
-        </tr>
-        <tr class="expanded">
-          <td colspan="11" style="padding:0">
-            <div class="detail">
-              <div class="row between" style="margin-bottom:12px">
-                <div class="row">
-                  <span class="mono">EMP-CM-2026-001</span>
-                  <span class="badge b-red">P0</span>
-                  <span class="badge b-green">OPEN</span>
-                </div>
-                <div class="row">
-                  <select id="prioSelect" style="width:auto" onchange="onPriorityChange(this.value)">
-                    <option value="p0" selected>Priority: P0</option>
-                    <option value="p1">Priority: P1 (pause SLA)</option>
-                    <option value="p2">Priority: P2 (pause SLA)</option>
-                  </select>
-                  <button class="btn btn-sm btn-danger" onclick="openReason('hold','Hold')">Hold</button>
-                  <button class="btn btn-sm btn-danger" onclick="openReason('cancel','Cancel')">Cancel</button>
-                  <button class="btn btn-sm">Edit assignment</button>
-                </div>
-              </div>
-              <div class="panel">
-                <h4>SLA Tracking</h4>
-                <div class="grid g4">
-                  <div class="field"><label>Open Date</label><div class="v">1 Dec 2026</div></div>
-                  <div class="field"><label>Target SLA</label><div class="v">14 working days</div></div>
-                  <div class="field"><label>Expected Close</label><div class="v">19 Dec 2026</div></div>
-                  <div class="field"><label>Ongoing SLA</label><div class="v">10 working days <span class="badge b-green">running</span></div></div>
-                </div>
-                <div class="divider"></div>
-                <div class="grid g3">
-                  <div class="field"><label>Recruiter</label><div class="v">Rina</div></div>
-                  <div class="field"><label>Direct Manager</label><div class="v">Andi</div></div>
-                  <div class="field"><label>Hiring Manager(s)</label><div class="v">Andi, Sari</div></div>
-                </div>
-              </div>
-              <div class="note">SLA jalan hanya saat status Open/Offer dan priority P0. Pause sebelum 17:00 WIB → hari itu tidak dihitung; setelah 17:00 → dihitung. Saat Offer SLA tetap jalan; Filled (sign offer) menghentikan.</div>
-            </div>
-          </td>
-        </tr>
-
-        <tr>
-          <td><span class="mono">EMP-CM-2026-002</span></td>
-          <td>Bima</td>
-          <td>Sari</td>
-          <td>Sari</td>
-          <td><span class="badge b-amber">P1</span></td>
-          <td><span class="badge b-green">OPEN</span></td>
-          <td><span class="muted">—</span></td>
-          <td class="muted">1 Dec 2026</td>
-          <td class="muted">14d</td>
-          <td>
-            <div class="row">
-              <div class="progress"><span style="width:36%;background:var(--warning-fg)"></span></div>
-              <span class="small"><b>5d</b> / 14d</span>
-            </div>
-            <span class="badge b-purple" style="margin-top:4px">PAUSED</span>
-            <div class="small muted" style="margin-top:4px">Paused sejak 8 Dec — business priority shifted</div>
-          </td>
-          <td><button class="btn btn-sm">View</button></td>
-        </tr>
-
-        <tr>
-          <td><span class="mono">EMP-CM-2026-003</span></td>
-          <td>Rina</td>
-          <td>Tono</td>
-          <td>Tono</td>
-          <td><span class="badge b-amber">P1</span></td>
-          <td><span class="badge b-slate">CANCELLED</span></td>
-          <td><span class="muted">—</span></td>
-          <td class="muted">1 Dec 2026</td>
-          <td class="muted">14d</td>
-          <td>
-            <div class="row">
-              <div class="progress"><span style="width:29%;background:#9ca3af"></span></div>
-              <span class="small"><b>4d</b> / 14d</span>
-            </div>
-            <span class="badge b-purple" style="margin-top:4px">PAUSED</span>
-            <div class="small muted" style="margin-top:4px">Restore → status Open; SLA tetap pause sampai priority P0</div>
-          </td>
-          <td><button class="btn btn-sm">Restore</button></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="note" style="margin-top:14px">
-    Catatan mockup: aksi (priority, hold, cancel, resume/restore) hanya untuk PP + Admin; bulk edit memungkinkan pilih beberapa Hiring ID sekaligus.
   </div>
 </div>
-</div>
 
-<!-- Business reason modal -->
+<!-- Pause SLA — required business reason dialog -->
 <div class="modal-back" id="reasonModal">
   <div class="modal">
     <h3 id="reasonTitle">Pause SLA — On Hold</h3>
     <p class="small muted" style="margin:0 0 12px">Alasan bisnis wajib diisi. Ini menutup celah naik-turun priority untuk menyelamatkan SLA.</p>
-    <label class="small" style="font-weight:600">Reason</label>
+    <label class="small" style="font-weight:700; display:block; margin-bottom:4px">Reason</label>
     <select id="reasonSelect" onchange="toggleNote()">
       <option value="">Pilih alasan…</option>
       <option value="hm_defer">HM minta tunda</option>
@@ -271,12 +374,12 @@
       <option value="others">Others</option>
     </select>
     <div id="noteWrap" style="display:none;margin-top:10px">
-      <label class="small" style="font-weight:600">Catatan (wajib untuk Others)</label>
+      <label class="small" style="font-weight:700; display:block; margin-bottom:4px">Catatan (wajib untuk Others)</label>
       <textarea placeholder="Jelaskan alasannya…"></textarea>
     </div>
     <div class="actions">
-      <button class="btn" onclick="closeReason()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveReason()">Save</button>
+      <button class="btn outline" onclick="closeReason()">Cancel</button>
+      <button class="btn" onclick="saveReason()">Save</button>
     </div>
   </div>
 </div>
@@ -284,10 +387,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  let pending = null;
   function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
   function onPriorityChange(v){ if(v==='p0'){ toast('Priority di-set P0 — SLA resume'); return; } openReason('priority', 'Priority → ' + v.toUpperCase()); }
-  function openReason(kind, label){ pending = kind; document.getElementById('reasonTitle').textContent = 'Pause SLA — ' + label; document.getElementById('reasonModal').classList.add('open'); }
+  function openReason(kind, label){ document.getElementById('reasonTitle').textContent = 'Pause SLA — ' + label; document.getElementById('reasonModal').classList.add('open'); }
   function closeReason(){ document.getElementById('reasonModal').classList.remove('open'); }
   function toggleNote(){ document.getElementById('noteWrap').style.display = document.getElementById('reasonSelect').value === 'others' ? 'block' : 'none'; }
   function saveReason(){
