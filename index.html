@@ -26,7 +26,7 @@
     display: flex; justify-content: center; padding: 32px 20px; -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; }
-  .app { width: 100%; max-width: 920px; }
+  .app { width: 100%; max-width: 980px; }
 
   .crumb { display: flex; align-items: center; gap: 8px; color: var(--muted-fg); font-size: 13px; margin-bottom: 10px; }
   .crumb b { color: var(--foreground); font-weight: 700; }
@@ -39,7 +39,6 @@
   /* Badge (badge.tsx) */
   .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
   .b-open   { background: rgba(36,110,229,.10); color: var(--primary); }
-  .b-hold   { background: rgba(233,162,59,.10); color: var(--warning-strong); }
   .b-cancel { background: rgba(255,30,0,.10);   color: var(--destructive-strong); }
   .b-p0     { background: rgba(255,30,0,.10);   color: var(--destructive-strong); }
   .b-p1     { background: rgba(233,162,59,.10); color: var(--warning-strong); }
@@ -52,23 +51,18 @@
   .chip b { font-size: 13px; }
 
   .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); margin-top: 16px; overflow: hidden; }
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 12px; }
-  .tab { padding: 8px; font-weight: 500; color: rgba(33,33,33,.55); font-size: 14px; }
-  .tab.on { color: var(--foreground); box-shadow: inset 0 -2px 0 var(--foreground); }
-
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   thead tr { background: rgba(233,233,233,.5); }
   th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted-fg); padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 12px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr.row:hover td { background: rgba(36,110,229,.05); cursor: pointer; }
+  tr.editing td { background: var(--secondary); }
   .rowtitle { font-weight: 700; }
   .sub { font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
 
-  .bar { height: 8px; border-radius: 999px; background: var(--muted); width: 96px; overflow: hidden; }
+  .bar { height: 8px; border-radius: 999px; background: var(--muted); width: 90px; overflow: hidden; }
   .bar > span { display: block; height: 100%; background: var(--success); border-radius: 999px; }
   .bar > span.w { background: var(--warning); }
-  .bar > span.x { background: var(--destructive); }
   .slarow { display: flex; align-items: center; gap: 8px; }
   .pnum { font-size: 12px; color: var(--muted-fg); white-space: nowrap; }
   .pnum b { color: var(--foreground); }
@@ -79,22 +73,14 @@
   .btn.ghost:hover { background: var(--muted); }
   .btn.sm { height: 28px; font-size: 12.8px; padding: 0 10px; }
 
-  /* Edit dialog — hanya field yang perlu diedit */
-  .overlay { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
-  .overlay.show { display: flex; }
-  .dialog { background: #fff; border-radius: var(--radius); width: 100%; max-width: 460px; padding: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.18); max-height: 90vh; overflow-y: auto; }
-  .dialog .code { font-size: 13px; color: var(--primary); }
-  .dialog h3 { margin: 0; font-size: 16px; font-weight: 700; }
-  .dsec { margin-top: 16px; }
-  .dsec > label.cap { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 6px; }
-  .dialog label { display: block; font-size: 12px; font-weight: 700; margin: 8px 0 4px; }
-  .dialog select, .dialog input, .dialog textarea { width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit; font-size: 14px; background: #fff; color: var(--foreground); }
-  .dialog textarea { height: auto; min-height: 64px; padding: 8px 10px; resize: vertical; }
-  .reasonbox { margin-top: 12px; padding: 12px; border: 1px solid rgba(233,162,59,.4); background: rgba(233,162,59,.07); border-radius: var(--radius-md); }
-  .reasonbox .cap { font-size: 12px; font-weight: 700; color: var(--warning-strong); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
-  .hint { font-size: 12px; color: var(--muted-fg); margin-top: 6px; }
+  /* Inline edit inputs */
+  .iedit input, .iedit select {
+    width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--primary);
+    border-radius: var(--radius-md); font: inherit; font-size: 13px; background: #fff; color: var(--foreground);
+  }
+  .iedit input:focus, .iedit select:focus { outline: 2px solid rgba(36,110,229,.35); outline-offset: 1px; }
+  .ireason { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+  .ireason select { height: 30px; width: auto; }
 
   .toast { position: fixed; right: 20px; bottom: 20px; background: var(--foreground); color: #fff; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; transform: none; }
@@ -104,7 +90,7 @@
 <div class="app">
   <div class="crumb">
     ATS · Requisitions · <b>Category Management</b>
-    <span class="pill">PROTOTYPE — Hiring IDs tab</span>
+    <span class="pill">PROTOTYPE — klik Edit untuk ubah langsung di tabel</span>
   </div>
 
   <div class="head">
@@ -118,26 +104,20 @@
   <div class="summary">
     <div class="chip"><span class="badge b-p0">P0</span><b id="c-p0">1</b></div>
     <div class="chip"><span class="badge b-p1">P1</span><b id="c-p1">2</b></div>
-    <div class="chip"><span class="badge b-open">Open</span><b id="c-open">2</b></div>
-    <div class="chip"><span class="badge b-cancel">Cancelled</span><b id="c-cancelled">1</b></div>
     <div class="chip"><span class="badge b-info">Paused</span><b>2</b></div>
+    <div class="chip">Longest ongoing SLA <b>10 hari kerja</b></div>
   </div>
 
   <div class="card">
-    <div class="tabs">
-      <div class="tab">Overview</div>
-      <div class="tab on">Hiring IDs</div>
-      <div class="tab">Pipeline</div>
-      <div class="tab">Candidates</div>
-    </div>
     <table>
       <thead>
         <tr>
-          <th>Hiring ID</th>
-          <th>Assignment</th>
-          <th>Priority</th>
-          <th>Status</th>
-          <th>Ongoing SLA</th>
+          <th style="width:22%">Hiring ID</th>
+          <th style="width:26%">Recruiter · HM</th>
+          <th style="width:10%">Priority</th>
+          <th style="width:12%">Status</th>
+          <th style="width:20%">Ongoing SLA</th>
+          <th style="width:10%"></th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -145,74 +125,7 @@
   </div>
 
   <div class="pnum" style="margin-top:10px">
-    Aturan: SLA jalan hanya saat Open/Offer + P0 · pause saat P1/P2, hold, cancel · cutoff 17:00 WIB · aksi hanya PP + Admin, alasan bisnis wajib saat pause. Klik baris untuk edit.
-  </div>
-</div>
-
-<!-- Edit dialog: hanya field yang perlu diedit -->
-<div class="overlay" id="ov">
-  <div class="dialog">
-    <div class="row" style="display:flex; align-items:center; gap:8px">
-      <h3>Edit Hiring ID</h3>
-      <span class="code mono" id="d-code"></span>
-      <span class="badge" id="d-status" style="margin-left:auto"></span>
-    </div>
-
-    <div class="dsec">
-      <label class="cap">Prioritas &amp; SLA</label>
-      <label>Priority</label>
-      <select id="d-prio">
-        <option value="p0">P0 — SLA jalan</option>
-        <option value="p1">P1 — SLA pause</option>
-        <option value="p2">P2 — SLA pause</option>
-      </select>
-
-      <div class="reasonbox" id="d-reason" style="display:none">
-        <div class="cap">Alasan bisnis wajib</div>
-        <label>Reason</label>
-        <select id="d-reason">
-          <option value="">Pilih alasan…</option>
-          <option>HM minta tunda</option>
-          <option>Budget freeze</option>
-          <option>Reorg / perubahan scope</option>
-          <option>Prioritas bisnis bergeser</option>
-          <option>Others</option>
-        </select>
-        <div id="d-note-wrap" style="display:none">
-          <label>Catatan (wajib untuk Others)</label>
-          <textarea id="d-note" placeholder="Jelaskan alasannya…"></textarea>
-        </div>
-      </div>
-
-      <div class="hint">SLA berhenti final saat kandidat sign offer (Filled). Saat Offer SLA tetap jalan.</div>
-    </div>
-
-    <div class="dsec">
-      <label class="cap">Assignment</label>
-      <div class="grid2">
-        <div>
-          <label>Recruiter</label>
-          <input id="d-recruiter" placeholder="Nama recruiter" />
-        </div>
-        <div>
-          <label>Direct Manager</label>
-          <input id="d-dm" placeholder="manager@astro.id" />
-        </div>
-      </div>
-      <label>Hiring Manager(s)</label>
-      <input id="d-hm" placeholder="hm1@astro.id, hm2@astro.id" />
-      <div class="hint">Diedit PP + Admin — biasanya berubah saat reprioritization.</div>
-    </div>
-
-    <div class="dsec" id="d-statussec">
-      <label class="cap">Status</label>
-      <div id="d-actions" style="display:flex; gap:8px; flex-wrap:wrap"></div>
-    </div>
-
-    <div class="actions">
-      <button class="btn ghost" onclick="closeD()">Cancel</button>
-      <button class="btn" onclick="saveD()">Save changes</button>
-    </div>
+    Klik <b>Edit</b> untuk ubah recruiter / hiring manager / priority langsung di baris. Turun dari P0 akan diminta alasan bisnis.
   </div>
 </div>
 
@@ -220,133 +133,119 @@
 
 <script>
   const DATA = {
-    1: { hid: "EMP-CAT-2026-001", recruiter: "Rina", dm: "Andi", hm: "Andi",
-         priority: "p0", status: "open", sla: { now: 10, target: 14, pct: 71, cls: "", badge: ["RUNNING", "b-done"], paused: false } },
-    2: { hid: "EMP-CAT-2026-002", recruiter: "Bima", dm: "Sari", hm: "Sari",
-         priority: "p1", status: "open", sla: { now: 5, target: 14, pct: 36, cls: "w", badge: ["PAUSED", "b-info"], paused: true, why: "sejak 8 Dec · Business priority shifted" } },
-    3: { hid: "EMP-CAT-2026-003", recruiter: "Rina", dm: "Tono", hm: "Tono",
-         priority: "p0", status: "cancelled", sla: { now: 4, target: 14, pct: 29, cls: "x", badge: ["PAUSED", "b-info"], paused: true, why: "Budget freeze" } },
+    1: { hid: "EMP-CAT-2026-001", recruiter: "Rina", hm: "Andi",
+         priority: "p0", status: "open", sla: { now: 10, target: 14, pct: 71, cls: "", badge: ["RUNNING", "b-done"], why: null } },
+    2: { hid: "EMP-CAT-2026-002", recruiter: "Bima", hm: "Sari",
+         priority: "p1", status: "open", sla: { now: 5, target: 14, pct: 36, cls: "w", badge: ["PAUSED", "b-info"], why: "sejak 8 Dec · Business priority shifted" } },
+    3: { hid: "EMP-CAT-2026-003", recruiter: "Rina", hm: "Tono",
+         priority: "p0", status: "cancelled", sla: { now: 4, target: 14, pct: 29, cls: "w", badge: ["PAUSED", "b-info"], why: "Budget freeze" } },
   };
-  const BADGE = {
-    open: ["OPEN", "b-open"], offer: ["OFFER", "b-info"], on_hold: ["ON HOLD", "b-hold"],
-    cancelled: ["CANCELLED", "b-cancel"], filled: ["FILLED", "b-done"],
-  };
+  const STATUS_BADGE = { open: ["OPEN", "b-open"], on_hold: ["ON HOLD", "b-hold"], cancelled: ["CANCELLED", "b-cancel"], offer: ["OFFER", "b-info"] };
   const PRIO_BADGE = { p0: ["P0", "b-p0"], p1: ["P1", "b-p1"], p2: ["P2", "b-p2"] };
+  let editingId = null;
 
   function toast(m){ const t = document.getElementById('t'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
+  const esc = (s) => String(s ?? "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+  function slaCell(d) {
+    return `
+      <div class="slarow"><div class="bar"><span class="${d.sla.cls}" style="width:${d.sla.pct}%"></span></div><span class="pnum"><b>${d.sla.now}</b>/${d.sla.target} hari kerja</span></div>
+      <div style="margin-top:6px"><span class="badge ${d.sla.badge[1]}">${d.sla.badge[0]}</span>${d.sla.why ? ` <span class="sub">${d.sla.why}</span>` : ""}</div>`;
+  }
 
   function renderRows() {
     const tb = document.getElementById('rows');
     tb.innerHTML = "";
     for (const [id, d] of Object.entries(DATA)) {
       const tr = document.createElement('tr');
-      tr.className = 'row';
-      tr.onclick = () => openD(+id);
-      const st = BADGE[d.status];
-      const pb = PRIO_BADGE[d.priority];
-      tr.innerHTML = `
-        <td><span class="mono" style="color:var(--primary); font-size:12px">${d.hid}</span></td>
-        <td><div class="rowtitle">${d.recruiter}</div><div class="sub">DM: ${d.dm} · HM: ${d.hm}</div></td>
-        <td><span class="badge ${pb[1]}">${pb[0]}</span></td>
-        <td><span class="badge ${st[1]}">${st[0]}</span></td>
-        <td>
-          <div class="slarow"><div class="bar"><span class="${d.sla.cls}" style="width:${d.sla.pct}%"></span></div><span class="pnum"><b>${d.sla.now}</b>/${d.sla.target} hari kerja</span></div>
-          <div style="margin-top:6px"><span class="badge ${d.sla.badge[1]}">${d.sla.badge[0]}</span>${d.sla.why ? ` <span class="sub">${d.sla.why}</span>` : ""}</div>
-        </td>`;
-      tb.appendChild(tr);
+      if (+id === editingId) {
+        tr.className = 'editing';
+        tr.innerHTML = `
+          <td><span class="mono" style="color:var(--primary); font-size:12px">${d.hid}</span></td>
+          <td class="iedit">
+            <input id="e-rec-${id}" value="${esc(d.recruiter)}" placeholder="Recruiter" />
+            <div class="sub" style="margin:4px 0">Hiring Manager</div>
+            <input id="e-hm-${id}" value="${esc(d.hm)}" placeholder="Hiring manager" />
+          </td>
+          <td class="iedit">
+            <select id="e-prio-${id}">
+              <option value="p0"${d.priority === "p0" ? " selected" : ""}>P0</option>
+              <option value="p1"${d.priority === "p1" ? " selected" : ""}>P1</option>
+              <option value="p2"${d.priority === "p2" ? " selected" : ""}>P2</option>
+            </select>
+          </td>
+          <td><span class="badge ${STATUS_BADGE[d.status][1]}">${STATUS_BADGE[d.status][0]}</span></td>
+          <td>${slaCell(d)}
+            <div class="ireason dn" id="e-reason-${id}">
+              <select id="e-why-${id}">
+                <option value="">Alasan bisnis…</option>
+                <option>HM minta tunda</option>
+                <option>Budget freeze</option>
+                <option>Reorg / perubahan scope</option>
+                <option>Prioritas bisnis bergeser</option>
+                <option>Others</option>
+              </select>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex; gap:6px; justify-content:flex-end">
+              <button class="btn sm" onclick="saveEdit(${id})">Save</button>
+              <button class="btn ghost sm" onclick="cancelEdit()">✕</button>
+            </div>
+          </td>`;
+        tb.appendChild(tr);
+        const sel = document.getElementById('e-prio-' + id);
+        sel.addEventListener('change', () => {
+          const dropping = d.priority === "p0" && sel.value !== "p0";
+          document.getElementById('e-reason-' + id).classList.toggle('dn', !dropping);
+        });
+      } else {
+        tr.innerHTML = `
+          <td><span class="mono" style="color:var(--primary); font-size:12px">${d.hid}</span></td>
+          <td><div class="rowtitle">${d.recruiter}</div><div class="sub">HM: ${d.hm}</div></td>
+          <td><span class="badge ${PRIO_BADGE[d.priority][1]}">${PRIO_BADGE[d.priority][0]}</span></td>
+          <td><span class="badge ${STATUS_BADGE[d.status][1]}">${STATUS_BADGE[d.status][0]}</span></td>
+          <td>${slaCell(d)}</td>
+          <td style="text-align:right"><button class="btn ghost sm" onclick="startEdit(${id})">Edit</button></td>`;
+        tb.appendChild(tr);
+      }
     }
-    // refresh summary counts
-    const counts = { p0: 0, p1: 0, open: 0, cancelled: 0 };
-    for (const d of Object.values(DATA)) {
-      if (d.priority === "p0") counts.p0++;
-      if (d.priority === "p1") counts.p1++;
-      if (d.status === "open") counts.open++;
-      if (d.status === "cancelled") counts.cancelled++;
-    }
-    for (const [k, v] of Object.entries(counts)) { const el = document.getElementById('c-' + k); if (el) el.textContent = v; }
+    // refresh summary
+    let p0 = 0, p1 = 0;
+    for (const d of Object.values(DATA)) { if (d.priority === "p0") p0++; if (d.priority === "p1") p1++; }
+    document.getElementById('c-p0').textContent = p0;
+    document.getElementById('c-p1').textContent = p1;
   }
 
-  let cur = null;
-  function openD(id) {
-    cur = id;
+  function startEdit(id) {
+    if (editingId !== null) { toast('Selesaikan edit baris lain dulu'); return; }
+    editingId = id;
+    renderRows();
+    const inp = document.getElementById('e-rec-' + id);
+    if (inp) inp.focus();
+  }
+  function cancelEdit() { editingId = null; renderRows(); }
+
+  function saveEdit(id) {
     const d = DATA[id];
-    document.getElementById('d-code').textContent = d.hid;
-    const st = BADGE[d.status];
-    const sb = document.getElementById('d-status');
-    sb.textContent = st[0]; sb.className = 'badge ' + st[1];
-    document.getElementById('d-prio').value = d.priority;
-    document.getElementById('d-recruiter').value = d.recruiter;
-    document.getElementById('d-dm').value = d.dm;
-    document.getElementById('d-hm').value = d.hm;
-    renderStatusActions(d);
-    syncReason();
-    document.getElementById('ov').classList.add('show');
-  }
-  function closeD(){ document.getElementById('ov').classList.remove('show'); }
-
-  function renderStatusActions(d) {
-    const box = document.getElementById('d-actions');
-    box.innerHTML = "";
-    const mk = (label, act) => { const b = document.createElement('button'); b.className = 'btn ghost sm'; b.textContent = label; b.onclick = act; box.appendChild(b); };
-    if (d.status === "open" || d.status === "offer") { mk("Hold", () => act("on_hold")); mk("Cancel", () => act("cancelled")); }
-    else if (d.status === "on_hold") { mk("Resume (→ Open)", () => applyStatus("open")); }
-    else if (d.status === "cancelled") { mk("Restore (→ Open)", () => applyStatus("open")); }
-    else box.innerHTML = '<span class="sub">Tidak ada aksi status untuk state ini.</span>';
-  }
-
-  function act(status) {
-    const d = DATA[cur];
-    d.pendingStatus = status;
-    d.reasonNeeded = true;
-    syncReason();
-    toast('Isi alasan bisnis lalu Save');
-  }
-  function applyStatus(status) {
-    const d = DATA[cur];
-    d.status = status;
-    d.pendingStatus = null;
-    d.reasonNeeded = false;
-    if (d.priority === "p0") { d.sla.badge = ["RUNNING", "b-done"]; d.sla.paused = false; d.sla.why = null; }
-    renderStatusActions(d); syncReason(); renderRows(); closeD();
-    toast(status === "open" ? "Status → Open (mockup)" : "Status diubah (mockup)");
-  }
-
-  function pauseNeeded() {
-    const d = DATA[cur];
-    const prio = document.getElementById('d-prio').value;
-    return d.reasonNeeded === true || (prio !== "p0" && d.priority === "p0" && (d.status === "open" || d.status === "offer"));
-  }
-  function syncReason() {
-    const box = document.getElementById('d-reason');
-    box.style.display = pauseNeeded() ? "block" : "none";
-  }
-  document.getElementById('d-prio').addEventListener('change', syncReason);
-  document.getElementById('d-reason').addEventListener('change', () => {
-    document.getElementById('d-note-wrap').style.display = document.getElementById('d-reason').value === 'Others' ? 'block' : 'none';
-  });
-
-  function saveD() {
-    if (!cur) return;
-    const d = DATA[cur];
-    const prio = document.getElementById('d-prio').value;
-    if (pauseNeeded()) {
-      const r = document.getElementById('d-reason').value;
-      if (!r) { toast('Alasan bisnis wajib dipilih'); return; }
-      if (r === 'Others' && !document.getElementById('d-note').value.trim()) { toast('Catatan wajib untuk Others'); return; }
-      d.sla.why = r + (document.getElementById('d-note').value.trim() ? " · " + document.getElementById('d-note').value.trim() : "");
-      d.sla.paused = true; d.sla.badge = ["PAUSED", "b-info"]; d.sla.cls = "w";
+    const oldPrio = d.priority;
+    const newPrio = document.getElementById('e-prio-' + id).value;
+    const rec = document.getElementById('e-rec-' + id).value.trim();
+    const hm = document.getElementById('e-hm-' + id).value.trim();
+    const dropping = oldPrio === "p0" && newPrio !== "p0";
+    if (dropping) {
+      const why = document.getElementById('e-why-' + id).value;
+      if (!why) { toast('Alasan bisnis wajib dipilih'); return; }
+      d.sla.why = why;
     }
-    if (prio !== d.priority) {
-      d.priority = prio;
-      if (prio === "p0" && (d.status === "open" || d.status === "offer")) { d.sla.paused = false; d.sla.badge = ["RUNNING", "b-done"]; d.sla.cls = ""; d.sla.why = null; }
-      d.pendingStatus = null; d.reasonNeeded = false;
-    }
-    d.recruiter = document.getElementById('d-recruiter').value || d.recruiter;
-    d.dm = document.getElementById('d-dm').value || d.dm;
-    d.hm = document.getElementById('d-hm').value || d.hm;
-    if (d.pendingStatus) { d.status = d.pendingStatus; d.pendingStatus = null; d.reasonNeeded = false; }
-    renderRows(); closeD();
-    toast('Perubahan tersimpan (mockup)');
+    if (rec) d.recruiter = rec;
+    if (hm) d.hm = hm;
+    d.priority = newPrio;
+    if (newPrio === "p0" && (d.status === "open")) { d.sla.why = null; d.sla.badge = ["RUNNING", "b-done"]; d.sla.cls = ""; }
+    else if (newPrio !== "p0" && d.status === "open") { d.sla.badge = ["PAUSED", "b-info"]; d.sla.cls = "w"; }
+    editingId = null;
+    renderRows();
+    toast('Tersimpan (mockup)');
   }
 
   renderRows();
