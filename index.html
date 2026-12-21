@@ -26,19 +26,17 @@
     display: flex; justify-content: center; padding: 32px 20px; -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; }
-  .app { width: 100%; max-width: 960px; }
+  .app { width: 100%; max-width: 920px; }
 
-  /* Top bar: where this lives in the app */
   .crumb { display: flex; align-items: center; gap: 8px; color: var(--muted-fg); font-size: 13px; margin-bottom: 10px; }
   .crumb b { color: var(--foreground); font-weight: 700; }
   .pill { margin-left: auto; background: var(--secondary); color: var(--secondary-fg); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 
-  /* Requisition header */
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .title { display: flex; align-items: center; gap: 10px; }
   h1 { font-size: 24px; font-weight: 800; margin: 0; line-height: 1.2; }
 
-  /* Badge (badge.tsx): h-5 pill, text-xs, tinted bg + strong text */
+  /* Badge (badge.tsx) */
   .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
   .b-open   { background: rgba(36,110,229,.10); color: var(--primary); }
   .b-hold   { background: rgba(233,162,59,.10); color: var(--warning-strong); }
@@ -48,29 +46,25 @@
   .b-p2     { background: rgba(59,91,219,.10);  color: var(--info); }
   .b-info   { background: rgba(59,91,219,.10);  color: var(--info); }
   .b-done   { background: rgba(22,163,74,.10);  color: var(--success-strong); }
-  .b-sec    { background: var(--secondary); color: var(--secondary-fg); }
 
-  /* Summary chips (requisition header) */
   .summary { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .chip { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 6px 10px; font-size: 12px; }
   .chip b { font-size: 13px; }
 
-  /* Card + tabs */
   .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); margin-top: 16px; overflow: hidden; }
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 12px; }
-  .tab { padding: 8px 8px; font-weight: 500; color: rgba(33,33,33,.55); font-size: 14px; }
+  .tab { padding: 8px; font-weight: 500; color: rgba(33,33,33,.55); font-size: 14px; }
   .tab.on { color: var(--foreground); box-shadow: inset 0 -2px 0 var(--foreground); }
 
-  /* Table */
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   thead tr { background: rgba(233,233,233,.5); }
   th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted-fg); padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   td { padding: 12px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr.click:hover td { background: rgba(233,233,233,.35); cursor: pointer; }
-  tr.open td { background: #fbfcfe; border-bottom-color: transparent; }
+  tbody tr.row:hover td { background: rgba(36,110,229,.05); cursor: pointer; }
+  .rowtitle { font-weight: 700; }
+  .sub { font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
 
-  /* Ongoing SLA */
   .bar { height: 8px; border-radius: 999px; background: var(--muted); width: 96px; overflow: hidden; }
   .bar > span { display: block; height: 100%; background: var(--success); border-radius: 999px; }
   .bar > span.w { background: var(--warning); }
@@ -78,37 +72,29 @@
   .slarow { display: flex; align-items: center; gap: 8px; }
   .pnum { font-size: 12px; color: var(--muted-fg); white-space: nowrap; }
   .pnum b { color: var(--foreground); }
-  .whypause { font-size: 12px; color: var(--muted-fg); margin-top: 4px; }
 
-  /* Buttons (button.tsx: h-8 default, h-7 sm) */
   .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--radius-md); border: none; background: var(--primary); color: var(--primary-fg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .btn:hover { background: var(--primary-hover); }
   .btn.ghost { background: #fff; border: 1px solid var(--border); color: var(--foreground); }
   .btn.ghost:hover { background: var(--muted); }
   .btn.sm { height: 28px; font-size: 12.8px; padding: 0 10px; }
 
-  /* Detail panel (HiringIdDetail card: bg-secondary/20, border-primary/20) */
-  .detail { padding: 16px; background: #fbfcfe; border-bottom: 1px solid var(--border); }
-  .panel { border: 1px solid rgba(36,110,229,.2); background: #fff; border-radius: var(--radius); padding: 14px; }
-  .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .fields label { display: block; font-size: 12px; color: var(--muted-fg); }
-  .fields .v { font-weight: 700; }
-  .actrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-
-  /* Select (input style) */
-  select { height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit; font-size: 14px; background: #fff; color: var(--foreground); }
-
-  /* Dialog */
+  /* Edit dialog — hanya field yang perlu diedit */
   .overlay { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
   .overlay.show { display: flex; }
-  .dialog { background: #fff; border-radius: var(--radius); width: 100%; max-width: 420px; padding: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.18); }
-  .dialog h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
-  .dialog .muted { color: var(--muted-fg); font-size: 13px; margin: 0 0 12px; }
-  .dialog label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-  .dialog select, .dialog textarea { width: 100%; }
-  .dialog textarea { min-height: 70px; padding: 8px 10px; resize: vertical; border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit; }
-  .dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-  .dn { display: none; }
+  .dialog { background: #fff; border-radius: var(--radius); width: 100%; max-width: 460px; padding: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.18); max-height: 90vh; overflow-y: auto; }
+  .dialog .code { font-size: 13px; color: var(--primary); }
+  .dialog h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .dsec { margin-top: 16px; }
+  .dsec > label.cap { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 6px; }
+  .dialog label { display: block; font-size: 12px; font-weight: 700; margin: 8px 0 4px; }
+  .dialog select, .dialog input, .dialog textarea { width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit; font-size: 14px; background: #fff; color: var(--foreground); }
+  .dialog textarea { height: auto; min-height: 64px; padding: 8px 10px; resize: vertical; }
+  .reasonbox { margin-top: 12px; padding: 12px; border: 1px solid rgba(233,162,59,.4); background: rgba(233,162,59,.07); border-radius: var(--radius-md); }
+  .reasonbox .cap { font-size: 12px; font-weight: 700; color: var(--warning-strong); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  .hint { font-size: 12px; color: var(--muted-fg); margin-top: 6px; }
 
   .toast { position: fixed; right: 20px; bottom: 20px; background: var(--foreground); color: #fff; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; transform: none; }
@@ -129,14 +115,12 @@
     <div class="chip" style="padding:8px 12px">Headcount 3 · <b>3 Hiring IDs</b></div>
   </div>
 
-  <!-- Ringkasan level requisition (UI-04) -->
   <div class="summary">
-    <div class="chip"><span class="badge b-p0">P0</span><b>1</b></div>
-    <div class="chip"><span class="badge b-p1">P1</span><b>2</b></div>
-    <div class="chip"><span class="badge b-open">Open</span><b>2</b></div>
-    <div class="chip"><span class="badge b-cancel">Cancelled</span><b>1</b></div>
+    <div class="chip"><span class="badge b-p0">P0</span><b id="c-p0">1</b></div>
+    <div class="chip"><span class="badge b-p1">P1</span><b id="c-p1">2</b></div>
+    <div class="chip"><span class="badge b-open">Open</span><b id="c-open">2</b></div>
+    <div class="chip"><span class="badge b-cancel">Cancelled</span><b id="c-cancelled">1</b></div>
     <div class="chip"><span class="badge b-info">Paused</span><b>2</b></div>
-    <div class="chip">Longest ongoing SLA <b>10 hari kerja</b></div>
   </div>
 
   <div class="card">
@@ -154,133 +138,80 @@
           <th>Priority</th>
           <th>Status</th>
           <th>Ongoing SLA</th>
-          <th></th>
         </tr>
       </thead>
-      <tbody>
-        <!-- 1. P0 Open — SLA jalan -->
-        <tr class="click" onclick="toggle(1)">
-          <td><span class="mono" style="color:var(--primary); font-size:12px">EMP-CAT-2026-001</span></td>
-          <td><div style="font-weight:700">Rina</div><div class="pnum">DM: Andi · HM: Andi</div></td>
-          <td><span class="badge b-p0">P0</span></td>
-          <td><span class="badge b-open">OPEN</span></td>
-          <td>
-            <div class="slarow"><div class="bar"><span style="width:71%"></span></div><span class="pnum"><b>10</b>/14 hari kerja</span></div>
-            <span class="badge b-done" style="margin-top:6px">RUNNING</span>
-          </td>
-          <td style="text-align:right"><span class="pnum">Detail ▾</span></td>
-        </tr>
-        <tr class="dn" id="d1"><td colspan="6" style="padding:0">
-          <div class="detail">
-            <div class="actrow">
-              <select id="p1" onchange="onPrio(this.value)">
-                <option value="p0" selected>Priority: P0</option>
-                <option value="p1">P1 — pause SLA</option>
-                <option value="p2">P2 — pause SLA</option>
-              </select>
-              <button class="btn ghost sm" onclick="pause('Hold')">Hold</button>
-              <button class="btn ghost sm" onclick="pause('Cancel')">Cancel</button>
-            </div>
-            <div class="panel">
-              <div class="fields">
-                <div><label>Open Date</label><div class="v">1 Dec 2026</div></div>
-                <div><label>Target SLA</label><div class="v">14 hari kerja</div></div>
-                <div><label>Expected Close</label><div class="v">19 Dec 2026</div></div>
-                <div><label>Ongoing SLA</label><div class="v">10 hari kerja <span class="badge b-done">running</span></div></div>
-              </div>
-            </div>
-          </div>
-        </td></tr>
-
-        <!-- 2. P1 — SLA pause -->
-        <tr class="click" onclick="toggle(2)">
-          <td><span class="mono" style="color:var(--primary); font-size:12px">EMP-CAT-2026-002</span></td>
-          <td><div style="font-weight:700">Bima</div><div class="pnum">DM: Sari · HM: Sari</div></td>
-          <td><span class="badge b-p1">P1</span></td>
-          <td><span class="badge b-open">OPEN</span></td>
-          <td>
-            <div class="slarow"><div class="bar"><span class="w" style="width:36%"></span></div><span class="pnum"><b>5</b>/14 hari kerja</span></div>
-            <div style="margin-top:6px"><span class="badge b-info">PAUSED</span> <span class="pnum">sejak 8 Dec · Business priority shifted</span></div>
-          </td>
-          <td style="text-align:right"><span class="pnum">Detail ▾</span></td>
-        </tr>
-        <tr class="dn" id="d2"><td colspan="6" style="padding:0">
-          <div class="detail">
-            <div class="actrow">
-              <select id="p2" onchange="onPrio(this.value)">
-                <option value="p1" selected>Priority: P1</option>
-                <option value="p0">P0 — resume SLA</option>
-                <option value="p2">P2</option>
-              </select>
-              <button class="btn ghost sm" onclick="pause('Hold')">Hold</button>
-              <button class="btn ghost sm" onclick="pause('Cancel')">Cancel</button>
-            </div>
-            <div class="panel">
-              <div class="fields">
-                <div><label>Open Date</label><div class="v">1 Dec 2026</div></div>
-                <div><label>Target SLA</label><div class="v">14 hari kerja</div></div>
-                <div><label>Expected Close</label><div class="v">digeser saat resume</div></div>
-                <div><label>Ongoing SLA</label><div class="v">5 hari kerja <span class="badge b-info">paused</span></div></div>
-              </div>
-            </div>
-          </div>
-        </td></tr>
-
-        <!-- 3. Cancelled -->
-        <tr class="click" onclick="toggle(3)">
-          <td><span class="mono" style="color:var(--primary); font-size:12px">EMP-CAT-2026-003</span></td>
-          <td><div style="font-weight:700">Rina</div><div class="pnum">DM: Tono · HM: Tono</div></td>
-          <td><span class="badge b-p0">P0</span></td>
-          <td><span class="badge b-cancel">CANCELLED</span></td>
-          <td>
-            <div class="slarow"><div class="bar"><span class="x" style="width:29%"></span></div><span class="pnum"><b>4</b>/14 hari kerja</span></div>
-            <div style="margin-top:6px"><span class="badge b-info">PAUSED</span> <span class="pnum">Budget freeze</span></div>
-          </td>
-          <td style="text-align:right"><button class="btn sm">Restore</button></td>
-        </tr>
-        <tr class="dn" id="d3"><td colspan="6" style="padding:0">
-          <div class="detail">
-            <div class="actrow"><button class="btn sm" onclick="toast('Restored → Open; SLA lanjut dari 4 hari kerja (mockup)')">Restore</button></div>
-            <div class="panel">
-              <div class="fields">
-                <div><label>Open Date</label><div class="v">1 Dec 2026</div></div>
-                <div><label>Target SLA</label><div class="v">14 hari kerja</div></div>
-                <div><label>Ongoing SLA</label><div class="v">4 hari kerja <span class="badge b-info">paused</span></div></div>
-                <div><label>Catatan</label><div class="v" style="font-weight:600">Restore → Open; SLA tetap pause sampai priority P0</div></div>
-              </div>
-            </div>
-          </div>
-        </td></tr>
-      </tbody>
+      <tbody id="rows"></tbody>
     </table>
   </div>
 
   <div class="pnum" style="margin-top:10px">
-    Aturan: SLA jalan hanya saat Open/Offer + P0 · pause saat P1/P2, hold, cancel · cutoff 17:00 WIB · hari kerja (libur nasional dikecualikan) · aksi hanya PP + Admin, alasan bisnis wajib.
+    Aturan: SLA jalan hanya saat Open/Offer + P0 · pause saat P1/P2, hold, cancel · cutoff 17:00 WIB · aksi hanya PP + Admin, alasan bisnis wajib saat pause. Klik baris untuk edit.
   </div>
 </div>
 
-<!-- Modal alasan bisnis -->
+<!-- Edit dialog: hanya field yang perlu diedit -->
 <div class="overlay" id="ov">
   <div class="dialog">
-    <h3 id="rt">Pause SLA</h3>
-    <p class="muted">Alasan bisnis wajib diisi — menutup celah naik-turun priority untuk menyelamatkan SLA.</p>
-    <label>Reason</label>
-    <select id="rs" onchange="tgNote()">
-      <option value="">Pilih alasan…</option>
-      <option>HM minta tunda</option>
-      <option>Budget freeze</option>
-      <option>Reorg / perubahan scope</option>
-      <option>Prioritas bisnis bergeser</option>
-      <option>Others</option>
-    </select>
-    <div id="nw" class="dn" style="margin-top:10px">
-      <label>Catatan (wajib untuk Others)</label>
-      <textarea placeholder="Jelaskan alasannya…"></textarea>
+    <div class="row" style="display:flex; align-items:center; gap:8px">
+      <h3>Edit Hiring ID</h3>
+      <span class="code mono" id="d-code"></span>
+      <span class="badge" id="d-status" style="margin-left:auto"></span>
     </div>
+
+    <div class="dsec">
+      <label class="cap">Prioritas &amp; SLA</label>
+      <label>Priority</label>
+      <select id="d-prio">
+        <option value="p0">P0 — SLA jalan</option>
+        <option value="p1">P1 — SLA pause</option>
+        <option value="p2">P2 — SLA pause</option>
+      </select>
+
+      <div class="reasonbox" id="d-reason" style="display:none">
+        <div class="cap">Alasan bisnis wajib</div>
+        <label>Reason</label>
+        <select id="d-reason">
+          <option value="">Pilih alasan…</option>
+          <option>HM minta tunda</option>
+          <option>Budget freeze</option>
+          <option>Reorg / perubahan scope</option>
+          <option>Prioritas bisnis bergeser</option>
+          <option>Others</option>
+        </select>
+        <div id="d-note-wrap" style="display:none">
+          <label>Catatan (wajib untuk Others)</label>
+          <textarea id="d-note" placeholder="Jelaskan alasannya…"></textarea>
+        </div>
+      </div>
+
+      <div class="hint">SLA berhenti final saat kandidat sign offer (Filled). Saat Offer SLA tetap jalan.</div>
+    </div>
+
+    <div class="dsec">
+      <label class="cap">Assignment</label>
+      <div class="grid2">
+        <div>
+          <label>Recruiter</label>
+          <input id="d-recruiter" placeholder="Nama recruiter" />
+        </div>
+        <div>
+          <label>Direct Manager</label>
+          <input id="d-dm" placeholder="manager@astro.id" />
+        </div>
+      </div>
+      <label>Hiring Manager(s)</label>
+      <input id="d-hm" placeholder="hm1@astro.id, hm2@astro.id" />
+      <div class="hint">Diedit PP + Admin — biasanya berubah saat reprioritization.</div>
+    </div>
+
+    <div class="dsec" id="d-statussec">
+      <label class="cap">Status</label>
+      <div id="d-actions" style="display:flex; gap:8px; flex-wrap:wrap"></div>
+    </div>
+
     <div class="actions">
-      <button class="btn ghost" onclick="closeM()">Cancel</button>
-      <button class="btn" onclick="saveM()">Save</button>
+      <button class="btn ghost" onclick="closeD()">Cancel</button>
+      <button class="btn" onclick="saveD()">Save changes</button>
     </div>
   </div>
 </div>
@@ -288,17 +219,137 @@
 <div class="toast" id="t"></div>
 
 <script>
-  function toggle(n){ const el = document.getElementById('d'+n); el.classList.toggle('dn'); }
-  function toast(m){ const t=document.getElementById('t'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
-  function onPrio(v){ if(v==='p0'){ toast('Priority P0 — SLA resume dari nilai terakhir (mockup)'); } else { openM('Priority → '+v.toUpperCase()); } }
-  function pause(k){ openM(k); }
-  function openM(label){ document.getElementById('rt').textContent='Pause SLA — '+label; document.getElementById('ov').classList.add('show'); }
-  function closeM(){ document.getElementById('ov').classList.remove('show'); }
-  function tgNote(){ document.getElementById('nw').classList.toggle('dn', document.getElementById('rs').value!=='Others'); }
-  function saveM(){
-    if(!document.getElementById('rs').value){ toast('Alasan wajib dipilih'); return; }
-    closeM(); toast('Tersimpan — SLA pause di nilai terakhir (mockup)');
+  const DATA = {
+    1: { hid: "EMP-CAT-2026-001", recruiter: "Rina", dm: "Andi", hm: "Andi",
+         priority: "p0", status: "open", sla: { now: 10, target: 14, pct: 71, cls: "", badge: ["RUNNING", "b-done"], paused: false } },
+    2: { hid: "EMP-CAT-2026-002", recruiter: "Bima", dm: "Sari", hm: "Sari",
+         priority: "p1", status: "open", sla: { now: 5, target: 14, pct: 36, cls: "w", badge: ["PAUSED", "b-info"], paused: true, why: "sejak 8 Dec · Business priority shifted" } },
+    3: { hid: "EMP-CAT-2026-003", recruiter: "Rina", dm: "Tono", hm: "Tono",
+         priority: "p0", status: "cancelled", sla: { now: 4, target: 14, pct: 29, cls: "x", badge: ["PAUSED", "b-info"], paused: true, why: "Budget freeze" } },
+  };
+  const BADGE = {
+    open: ["OPEN", "b-open"], offer: ["OFFER", "b-info"], on_hold: ["ON HOLD", "b-hold"],
+    cancelled: ["CANCELLED", "b-cancel"], filled: ["FILLED", "b-done"],
+  };
+  const PRIO_BADGE = { p0: ["P0", "b-p0"], p1: ["P1", "b-p1"], p2: ["P2", "b-p2"] };
+
+  function toast(m){ const t = document.getElementById('t'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
+
+  function renderRows() {
+    const tb = document.getElementById('rows');
+    tb.innerHTML = "";
+    for (const [id, d] of Object.entries(DATA)) {
+      const tr = document.createElement('tr');
+      tr.className = 'row';
+      tr.onclick = () => openD(+id);
+      const st = BADGE[d.status];
+      const pb = PRIO_BADGE[d.priority];
+      tr.innerHTML = `
+        <td><span class="mono" style="color:var(--primary); font-size:12px">${d.hid}</span></td>
+        <td><div class="rowtitle">${d.recruiter}</div><div class="sub">DM: ${d.dm} · HM: ${d.hm}</div></td>
+        <td><span class="badge ${pb[1]}">${pb[0]}</span></td>
+        <td><span class="badge ${st[1]}">${st[0]}</span></td>
+        <td>
+          <div class="slarow"><div class="bar"><span class="${d.sla.cls}" style="width:${d.sla.pct}%"></span></div><span class="pnum"><b>${d.sla.now}</b>/${d.sla.target} hari kerja</span></div>
+          <div style="margin-top:6px"><span class="badge ${d.sla.badge[1]}">${d.sla.badge[0]}</span>${d.sla.why ? ` <span class="sub">${d.sla.why}</span>` : ""}</div>
+        </td>`;
+      tb.appendChild(tr);
+    }
+    // refresh summary counts
+    const counts = { p0: 0, p1: 0, open: 0, cancelled: 0 };
+    for (const d of Object.values(DATA)) {
+      if (d.priority === "p0") counts.p0++;
+      if (d.priority === "p1") counts.p1++;
+      if (d.status === "open") counts.open++;
+      if (d.status === "cancelled") counts.cancelled++;
+    }
+    for (const [k, v] of Object.entries(counts)) { const el = document.getElementById('c-' + k); if (el) el.textContent = v; }
   }
+
+  let cur = null;
+  function openD(id) {
+    cur = id;
+    const d = DATA[id];
+    document.getElementById('d-code').textContent = d.hid;
+    const st = BADGE[d.status];
+    const sb = document.getElementById('d-status');
+    sb.textContent = st[0]; sb.className = 'badge ' + st[1];
+    document.getElementById('d-prio').value = d.priority;
+    document.getElementById('d-recruiter').value = d.recruiter;
+    document.getElementById('d-dm').value = d.dm;
+    document.getElementById('d-hm').value = d.hm;
+    renderStatusActions(d);
+    syncReason();
+    document.getElementById('ov').classList.add('show');
+  }
+  function closeD(){ document.getElementById('ov').classList.remove('show'); }
+
+  function renderStatusActions(d) {
+    const box = document.getElementById('d-actions');
+    box.innerHTML = "";
+    const mk = (label, act) => { const b = document.createElement('button'); b.className = 'btn ghost sm'; b.textContent = label; b.onclick = act; box.appendChild(b); };
+    if (d.status === "open" || d.status === "offer") { mk("Hold", () => act("on_hold")); mk("Cancel", () => act("cancelled")); }
+    else if (d.status === "on_hold") { mk("Resume (→ Open)", () => applyStatus("open")); }
+    else if (d.status === "cancelled") { mk("Restore (→ Open)", () => applyStatus("open")); }
+    else box.innerHTML = '<span class="sub">Tidak ada aksi status untuk state ini.</span>';
+  }
+
+  function act(status) {
+    const d = DATA[cur];
+    d.pendingStatus = status;
+    d.reasonNeeded = true;
+    syncReason();
+    toast('Isi alasan bisnis lalu Save');
+  }
+  function applyStatus(status) {
+    const d = DATA[cur];
+    d.status = status;
+    d.pendingStatus = null;
+    d.reasonNeeded = false;
+    if (d.priority === "p0") { d.sla.badge = ["RUNNING", "b-done"]; d.sla.paused = false; d.sla.why = null; }
+    renderStatusActions(d); syncReason(); renderRows(); closeD();
+    toast(status === "open" ? "Status → Open (mockup)" : "Status diubah (mockup)");
+  }
+
+  function pauseNeeded() {
+    const d = DATA[cur];
+    const prio = document.getElementById('d-prio').value;
+    return d.reasonNeeded === true || (prio !== "p0" && d.priority === "p0" && (d.status === "open" || d.status === "offer"));
+  }
+  function syncReason() {
+    const box = document.getElementById('d-reason');
+    box.style.display = pauseNeeded() ? "block" : "none";
+  }
+  document.getElementById('d-prio').addEventListener('change', syncReason);
+  document.getElementById('d-reason').addEventListener('change', () => {
+    document.getElementById('d-note-wrap').style.display = document.getElementById('d-reason').value === 'Others' ? 'block' : 'none';
+  });
+
+  function saveD() {
+    if (!cur) return;
+    const d = DATA[cur];
+    const prio = document.getElementById('d-prio').value;
+    if (pauseNeeded()) {
+      const r = document.getElementById('d-reason').value;
+      if (!r) { toast('Alasan bisnis wajib dipilih'); return; }
+      if (r === 'Others' && !document.getElementById('d-note').value.trim()) { toast('Catatan wajib untuk Others'); return; }
+      d.sla.why = r + (document.getElementById('d-note').value.trim() ? " · " + document.getElementById('d-note').value.trim() : "");
+      d.sla.paused = true; d.sla.badge = ["PAUSED", "b-info"]; d.sla.cls = "w";
+    }
+    if (prio !== d.priority) {
+      d.priority = prio;
+      if (prio === "p0" && (d.status === "open" || d.status === "offer")) { d.sla.paused = false; d.sla.badge = ["RUNNING", "b-done"]; d.sla.cls = ""; d.sla.why = null; }
+      d.pendingStatus = null; d.reasonNeeded = false;
+    }
+    d.recruiter = document.getElementById('d-recruiter').value || d.recruiter;
+    d.dm = document.getElementById('d-dm').value || d.dm;
+    d.hm = document.getElementById('d-hm').value || d.hm;
+    if (d.pendingStatus) { d.status = d.pendingStatus; d.pendingStatus = null; d.reasonNeeded = false; }
+    renderRows(); closeD();
+    toast('Perubahan tersimpan (mockup)');
+  }
+
+  renderRows();
 </script>
 </body>
 </html>
